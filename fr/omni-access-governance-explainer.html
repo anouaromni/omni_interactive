@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni Access &amp; Governance — Guide visuel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --pink:#FF5FA2; --warm:#FCFCF7; --deep:#4D122C; --black:#220411;
+  --lightpink:#FFA6DD; --lightgray:#EFE9E3; --midgray:#BABABA; --darkgray:#818181;
+  --orange:#FF7B3A; --lightorange:#FFDACF; --yellow:#FFB331; --lightyellow:#FFF0AF;
+  --green:#80C501; --lightgreen:#C2FCA0; --blue:#0F9BFF; --lightblue:#C7EEFF;
+  --l1:#FF5FA2; --l2:#0F9BFF; --l3:#FF7B3A; --l4:#4D122C; --l5:#80C501;
+  --headline:'Cal Sans','Arial Black',Arial,sans-serif;
+  --body:'IBM Plex Sans',Arial,sans-serif;
+  --mono:'IBM Plex Mono','Courier New',monospace;
+  --radius:22px; --radius-sm:12px;
+  --shadow:0 2px 0 rgba(77,18,44,.06), 0 8px 28px rgba(77,18,44,.08);
+}
+@font-face{
+  font-family:'Cal Sans'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('https://cdn.jsdelivr.net/npm/@fontsource/cal-sans/files/cal-sans-latin-400-normal.woff2') format('woff2');
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--warm); color:var(--deep); font-family:var(--body); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4,h5{font-family:var(--headline); font-weight:400; letter-spacing:0; line-height:.98; margin:0;}
+p{margin:0 0 .8em;}
+a{color:var(--pink); text-decoration:none; border-bottom:1.5px solid rgba(255,95,162,.35);}
+a:hover{border-bottom-color:var(--pink);}
+.kicker{font-family:var(--mono); font-weight:500; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--darkgray);}
+code{font-family:var(--mono); font-size:.86em; background:var(--lightgray); padding:.08em .35em; border-radius:6px; color:var(--deep);}
+
+.topbar{position:sticky; top:0; z-index:50; background:var(--warm); border-bottom:2px solid var(--lightgray); display:flex; align-items:center; gap:16px; padding:14px 22px;}
+.topbar .logo{height:26px; color:var(--deep); flex:0 0 auto;}
+.topbar .logo svg{height:26px; width:auto; display:block;}
+.topbar .ttl{font-family:var(--mono); font-weight:600; font-size:.8rem; letter-spacing:.04em; text-transform:uppercase; color:var(--darkgray);}
+.topbar .spacer{flex:1;}
+.btn{font-family:var(--mono); font-weight:500; font-size:.75rem; letter-spacing:.02em; background:var(--deep); color:var(--warm); border:none; border-radius:999px; padding:9px 16px; cursor:pointer; transition:transform .12s ease, background .12s ease;}
+.btn:hover{transform:translateY(-1px); background:var(--pink);}
+.btn.ghost{background:transparent; color:var(--deep); border:1.5px solid var(--deep);}
+.btn.ghost:hover{background:var(--deep); color:var(--warm);}
+
+.shell{display:grid; grid-template-columns:300px 1fr; gap:0; max-width:1500px; margin:0 auto;}
+nav.side{position:sticky; top:57px; align-self:start; height:calc(100vh - 57px); overflow-y:auto; padding:26px 18px 60px; border-right:2px solid var(--lightgray);}
+nav.side .navgroup{margin-bottom:18px;}
+nav.side .navgroup > .lbl{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-weight:600; font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; color:var(--deep); margin-bottom:8px;}
+nav.side .navgroup > .lbl .dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto;}
+nav.side a.navlink{display:block; border:none; font-family:var(--body); font-size:.86rem; color:var(--darkgray); padding:6px 10px 6px 26px; border-radius:8px; line-height:1.25; margin:1px 0;}
+nav.side a.navlink:hover{background:var(--lightgray); color:var(--deep);}
+nav.side a.navlink.active{background:var(--deep); color:var(--warm);}
+nav.side a.navlink .num{font-family:var(--mono); font-weight:600; font-size:.72rem; opacity:.7; margin-right:6px;}
+nav.side .navmini{font-family:var(--mono); font-size:.66rem; text-transform:uppercase; letter-spacing:.04em; color:var(--midgray); margin:20px 0 6px;}
+
+main{padding:34px 40px 120px; min-width:0;}
+
+.hero{background:var(--deep); color:var(--warm); border-radius:var(--radius); padding:40px 44px; position:relative; overflow:hidden; margin-bottom:14px;}
+.hero h1{font-size:clamp(2.1rem,4.2vw,3.3rem); color:var(--warm); margin-bottom:14px; max-width:16ch;}
+.hero p{color:var(--lightpink); max-width:62ch; font-size:1.02rem;}
+.hero .blob{position:absolute; right:-40px; bottom:-60px; width:280px; opacity:.9; pointer-events:none;}
+.hero .blob svg{width:100%; height:auto;}
+.hero .tag{display:inline-block; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--pink); border:1.5px solid rgba(255,95,162,.5); border-radius:999px; padding:5px 12px; margin-bottom:18px;}
+
+.legend{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 10px;}
+.legend .lg{border-radius:var(--radius-sm); padding:14px 14px 16px; background:var(--warm); border:1.5px solid var(--lightgray); border-top:6px solid var(--midgray);}
+.legend .lg .n{font-family:var(--mono); font-weight:600; font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:var(--darkgray);}
+.legend .lg .t{font-family:var(--headline); font-size:1.02rem; margin:4px 0 6px; line-height:1;}
+.legend .lg .d{font-size:.78rem; color:var(--darkgray); line-height:1.35;}
+@media(max-width:1100px){.legend{grid-template-columns:repeat(2,1fr);}}
+
+.layerhead{margin:40px 0 14px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+.layerhead .lnum{font-family:var(--mono); font-weight:600; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--warm); background:var(--deep); padding:6px 12px; border-radius:999px;}
+.layerhead h2{font-size:clamp(1.5rem,2.6vw,2.1rem);}
+.layerhead .sub{font-size:.86rem; color:var(--darkgray); font-family:var(--mono); text-transform:uppercase; letter-spacing:.04em; width:100%;}
+
+.acc{background:var(--warm); border:1.5px solid var(--lightgray); border-left:7px solid var(--midgray); border-radius:var(--radius-sm); margin:12px 0; overflow:hidden; scroll-margin-top:76px;}
+.acc .acc-head{display:flex; align-items:center; gap:14px; padding:18px 22px; cursor:pointer; user-select:none;}
+.acc .acc-head:hover{background:rgba(239,233,227,.5);}
+.acc .acc-head .snum{font-family:var(--mono); font-weight:600; font-size:.9rem; color:var(--warm); background:var(--deep); min-width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:9px; flex:0 0 auto;}
+.acc .acc-head .stitle{font-family:var(--headline); font-size:1.22rem; line-height:1; flex:1;}
+.acc .acc-head .stag{font-family:var(--mono); font-size:.66rem; text-transform:uppercase; letter-spacing:.04em; color:var(--darkgray); border:1.5px solid var(--lightgray); border-radius:999px; padding:4px 10px; white-space:nowrap;}
+.acc .acc-head .chev{width:22px; height:22px; flex:0 0 auto; transition:transform .2s ease; color:var(--darkgray);}
+.acc.open .acc-head .chev{transform:rotate(90deg);}
+.acc .acc-body{display:none; padding:2px 24px 26px 24px;}
+.acc.open .acc-body{display:block;}
+.acc .lead{font-size:1rem; max-width:78ch;}
+.acc .lead strong{color:var(--deep);}
+
+.L1 .acc{border-left-color:var(--l1);} .L1 .acc .snum{background:var(--l1);}
+.L2 .acc{border-left-color:var(--l2);} .L2 .acc .snum{background:var(--l2);}
+.L3 .acc{border-left-color:var(--l4);} .L3 .acc .snum{background:var(--l4);}
+.L4 .acc{border-left-color:var(--l5);} .L4 .acc .snum{background:var(--l5);}
+.L1 .layerhead .lnum{background:var(--l1);} .L2 .layerhead .lnum{background:var(--l2);}
+.L3 .layerhead .lnum{background:var(--l4);} .L4 .layerhead .lnum{background:var(--l5);}
+
+.diagram{background:#fff; border:1.5px solid var(--lightgray); border-radius:var(--radius-sm); padding:24px; margin:18px 0;}
+.diagram .dtitle{font-family:var(--mono); font-weight:600; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--darkgray); margin-bottom:16px;}
+.node{border-radius:12px; padding:12px 15px; border:2px solid var(--deep); background:var(--warm); font-size:.86rem;}
+.node .nh{font-family:var(--headline); font-size:.98rem; line-height:1; margin-bottom:4px;}
+.node .nd{font-size:.78rem; color:var(--darkgray); line-height:1.35;}
+.pill{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:.72rem; font-weight:500; padding:5px 11px; border-radius:999px; border:1.5px solid var(--deep);}
+.flowrow{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.arrow{font-size:1.3rem; color:var(--pink); font-weight:700;}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;} @media(max-width:820px){.grid2{grid-template-columns:1fr;}}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;} @media(max-width:900px){.grid3{grid-template-columns:1fr;}}
+
+/* where-it-lives zones */
+.zone{border-radius:12px; padding:16px 18px; border:2px solid var(--deep); background:var(--warm);}
+.zone h5{font-size:1.08rem; margin:0 0 6px;}
+.zone .who{font-family:var(--mono); font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; padding:3px 9px; border-radius:999px; display:inline-block; margin-bottom:10px; color:var(--deep);}
+.zone ul{margin:0; padding-left:16px; font-size:.82rem; line-height:1.55;}
+.zone ul li{margin-bottom:2px;}
+.zone ul .mono{font-size:.92em;}
+
+.ladder{display:flex; flex-direction:column; gap:8px;}
+.rung{display:grid; grid-template-columns:200px 1fr; gap:14px; align-items:center; border-radius:10px; padding:12px 16px; border:1.5px solid var(--lightgray); background:var(--warm);}
+.rung .rname{font-family:var(--headline); font-size:1rem; display:flex; align-items:center; gap:10px;}
+.rung .rname .lvl{font-family:var(--mono); font-size:.7rem; color:var(--warm); background:var(--deep); border-radius:6px; padding:2px 7px;}
+.rung .rcap{font-size:.82rem; color:var(--deep);}
+.rung.r0{opacity:.75;}
+.tiermark{font-family:var(--mono); font-size:.66rem; text-transform:uppercase; letter-spacing:.04em; padding:3px 9px; border-radius:999px; margin-left:auto;}
+
+table.omni{width:100%; border-collapse:collapse; font-size:.82rem; margin:8px 0;}
+table.omni th,table.omni td{border:1.5px solid var(--lightgray); padding:8px 10px; text-align:left; vertical-align:top;}
+table.omni th{font-family:var(--mono); font-weight:600; font-size:.68rem; text-transform:uppercase; letter-spacing:.02em; background:var(--lightgray); color:var(--deep);}
+table.omni td.center,table.omni th.center{text-align:center;}
+.yes{color:var(--green); font-weight:700;} .no{color:var(--midgray); font-weight:700;}
+
+/* disclosures: yaml + matrices */
+.yamlwrap{margin:16px 0;}
+.yamltoggle, .matoggle{font-family:var(--mono); font-weight:500; font-size:.72rem; letter-spacing:.02em; background:var(--lightgray); color:var(--deep); border:none; border-radius:999px; padding:7px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; margin:4px 6px 4px 0;}
+.yamltoggle:hover, .matoggle:hover{background:var(--lightpink);}
+.yamltoggle .yc, .matoggle .yc{font-weight:700;}
+pre.yaml{display:none; margin:10px 0 0; background:var(--black); color:#ffe; border-radius:12px; padding:18px 20px; overflow-x:auto; font-family:var(--mono); font-size:.8rem; line-height:1.55;}
+pre.yaml.open{display:block;}
+pre.yaml .k{color:var(--lightpink);} pre.yaml .s{color:var(--lightgreen);} pre.yaml .c{color:var(--midgray); font-style:italic;} pre.yaml .p{color:var(--yellow);}
+.yamlgroup{display:none;} .yamlgroup.open{display:block;}
+.yamlgroup pre.yaml{display:block; margin-top:0;}
+.fname{font-family:var(--mono); font-weight:600; font-size:.68rem; letter-spacing:.02em; color:var(--deep); background:var(--lightpink); border-radius:8px 8px 0 0; padding:6px 14px; display:inline-block; margin-top:14px;}
+.fname:first-child{margin-top:6px;}
+.fname + pre.yaml{border-radius:0 12px 12px 12px;}
+.matrix{display:none; margin-top:10px;} .matrix.open{display:block;}
+
+.callout{border-radius:var(--radius-sm); padding:20px 22px; margin:16px 0; display:flex; gap:18px; align-items:flex-start; border:1.5px solid var(--lightgray);}
+.callout .ci{width:52px; height:52px; flex:0 0 auto;} .callout .ci svg{width:100%; height:100%;}
+.callout h4{font-size:1.1rem; margin-bottom:6px;}
+.callout.tip{background:var(--lightyellow); border-color:var(--yellow);}
+.callout.embed{background:var(--lightblue); border-color:var(--blue);}
+.callout.gov{background:var(--lightorange); border-color:var(--orange);}
+.callout.tissue{background:var(--deep); color:var(--warm); border-color:var(--deep);}
+.callout.tissue h4{color:var(--warm);} .callout.tissue a{color:var(--lightpink); border-bottom-color:rgba(255,166,221,.4);}
+.callout.note{background:var(--lightgray);}
+.callout .body{flex:1; font-size:.9rem;} .callout .body p:last-child{margin-bottom:0;}
+
+.doclinks{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+.doclinks a{font-family:var(--mono); font-size:.72rem; letter-spacing:.01em; border:1.5px solid var(--lightgray); border-radius:999px; padding:6px 12px; color:var(--deep); background:var(--warm);}
+.doclinks a:hover{background:var(--deep); color:var(--warm); border-color:var(--deep);}
+.doclinks .dlh{font-family:var(--mono); font-size:.66rem; text-transform:uppercase; letter-spacing:.05em; color:var(--midgray); align-self:center; margin-right:2px;}
+
+.whenbox{background:var(--lightgray); border-radius:10px; padding:12px 16px; margin:14px 0; font-size:.86rem;}
+.whenbox .wh{font-family:var(--mono); font-weight:600; font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; color:var(--deep);}
+
+footer.foot{max-width:1500px; margin:0 auto; padding:30px 40px 70px; color:var(--darkgray); font-size:.78rem; border-top:2px solid var(--lightgray);}
+footer.foot .logo{height:20px; color:var(--deep); display:inline-block; vertical-align:middle; margin-right:10px;} footer.foot .logo svg{height:20px;}
+
+.small{font-size:.8rem; color:var(--darkgray);}
+.mono{font-family:var(--mono);}
+hr.sep{border:none; border-top:1.5px dashed var(--lightgray); margin:22px 0;}
+
+@media(max-width:960px){
+  .shell{grid-template-columns:1fr;}
+  nav.side{position:static; height:auto; border-right:none; border-bottom:2px solid var(--lightgray); columns:2;}
+  main{padding:24px 18px 90px;}
+  .rung{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important;}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="omnilogo" viewBox="0 0 538.99 222.05">
+    <path fill="currentColor" d="M68.69,43.05C28.75,43.05,0,72.75,0,111.98s28.75,68.93,68.69,68.93,68.69-29.69,68.69-68.93-28.75-68.93-68.69-68.93ZM68.69,154.82c-24.73,0-41.22-18.45-41.22-42.84s16.49-42.84,41.22-42.84,41.22,18.24,41.22,42.84-16.49,42.84-41.22,42.84Z"/>
+    <path fill="currentColor" d="M122.17,196.6H15.22c-7.4,0-13.1,5.09-13.1,12.72s5.71,12.73,13.1,12.73h106.95c7.4,0,13.1-5.09,13.1-12.73s-5.71-12.72-13.1-12.72Z"/>
+    <path fill="currentColor" d="M521.02,36.05c10.57,0,17.97-7.85,17.97-18.03s-7.4-18.03-17.97-18.03-17.97,7.64-17.97,18.03,7.61,18.03,17.97,18.03Z"/>
+    <path fill="currentColor" d="M521.02,46.23c-8.24,0-13.74,6.15-13.74,14.21v102.86c0,8.06,5.5,14.42,13.74,14.42s13.74-6.36,13.74-14.42V60.44c0-8.06-5.5-14.21-13.74-14.21Z"/>
+    <path fill="currentColor" d="M428.65,43.05c-15.68,0-29.02,5.18-38.92,14.54-1.14-6.61-6.26-11.36-13.5-11.36-8.24,0-13.74,6.15-13.74,14.21v102.86c0,8.06,5.49,14.42,13.74,14.42s13.74-6.36,13.74-14.42v-57.04c.62-27.05,17.45-37.97,34.88-37.97s35.72,11.88,34.88,41.57v53.45c0,8.06,5.49,14.42,13.74,14.42s13.74-6.36,13.74-14.42v-53.45c.85-43.48-22.41-66.81-58.55-66.81Z"/>
+    <path fill="currentColor" d="M290.21,43.05c-15.72,0-30.12,6.34-40.33,17.04-8.65-10.72-21.57-17.04-37.88-17.04-12.58,0-23.19,4.31-31.3,11.57-1.98-5.02-6.57-8.39-12.67-8.39-8.24,0-13.74,6.15-13.74,14.21v102.86c0,8.06,5.49,14.42,13.74,14.42s13.74-6.36,13.74-14.42v-66.2c.73-18.87,11.65-28.82,26.42-28.82s25.8,10.05,26.43,29.1c-.04,1.31-.01,65.91-.01,65.91,0,8.06,5.5,14.42,13.74,14.42s13.74-6.36,13.74-14.42c0,0,.02-64.69,0-66.05.68-18.96,11.62-28.97,26.43-28.97,15.85,0,27.27,11.45,26.42,33.09v61.93c0,8.06,5.5,14.42,13.74,14.42s13.74-6.36,13.74-14.42v-61.93c.84-34.15-17.97-58.32-52.21-58.32Z"/>
+  </symbol>
+</svg>
+
+<div class="topbar">
+  <span class="logo"><svg><use href="#omnilogo"/></svg></span>
+  <span class="ttl">Access &amp; Governance · Guide visuel</span>
+  <span class="spacer"></span>
+  <button class="btn ghost" id="expandAll">Tout déplier</button>
+  <button class="btn" id="collapseAll">Tout replier</button>
+</div>
+
+<div class="shell">
+<nav class="side" id="sidenav">
+  <div class="navgroup">
+    <a class="navlink" href="#overview" data-target="overview" style="padding-left:10px"><strong>Vue d'ensemble — où cela se trouve et comment tout s'articule</strong></a>
+  </div>
+  <div class="navgroup">
+    <div class="lbl"><span class="dot" style="background:var(--l1)"></span>Niveau 1 · Contrôles admin</div>
+    <a class="navlink" href="#s1" data-target="s1"><span class="num">1</span>Administration au niveau de l'organisation</a>
+    <a class="navlink" href="#s2" data-target="s2"><span class="num">2</span>Configuration de connection &amp; restriction de schema</a>
+    <a class="navlink" href="#s3" data-target="s3"><span class="num">3</span>Connection roles <em>(+ matrices)</em></a>
+    <a class="navlink" href="#s4" data-target="s4"><span class="num">4</span>Custom roles</a>
+    <a class="navlink" href="#s5" data-target="s5"><span class="num">5</span>Content permissions</a>
+    <a class="navlink" href="#s6" data-target="s6"><span class="num">6</span>Groups + user attributes</a>
+  </div>
+  <div class="navgroup">
+    <div class="lbl"><span class="dot" style="background:var(--l2)"></span>Niveau 2 · Contrôles du Modeler</div>
+    <a class="navlink" href="#s7" data-target="s7"><span class="num">7</span>Access filters (row-level)</a>
+    <a class="navlink" href="#s8" data-target="s8"><span class="num">8</span>Access grants (topic/field)</a>
+  </div>
+  <div class="navgroup">
+    <div class="lbl"><span class="dot" style="background:var(--l4)"></span>Niveau 3 · Architecture avancée</div>
+    <a class="navlink" href="#s9" data-target="s9"><span class="num">9</span>Dynamic connections</a>
+    <a class="navlink" href="#s10" data-target="s10"><span class="num">10</span>Dynamic schemas</a>
+    <a class="navlink" href="#s11" data-target="s11"><span class="num">11</span>Shared model extensions</a>
+  </div>
+  <div class="navgroup">
+    <div class="lbl"><span class="dot" style="background:var(--l5)"></span>Niveau 4 · Infrastructure</div>
+    <a class="navlink" href="#s12" data-target="s12"><span class="num">12</span>SSO · SCIM · OAuth</a>
+  </div>
+  <div class="navmini">Transversal</div>
+  <div class="navgroup">
+    <a class="navlink" href="#c-testing" data-target="c-testing" style="padding-left:10px">Tests : impersonation</a>
+    <a class="navlink" href="#c-embed" data-target="c-embed" style="padding-left:10px">Le cas de l'embed</a>
+    <a class="navlink" href="#c-tissue" data-target="c-tissue" style="padding-left:10px">Le fil conducteur</a>
+  </div>
+</nav>
+
+<main>
+<section id="overview" data-spy>
+  <div class="hero">
+    <span class="tag">Sérieux et ludique · gouverné dès la conception</span>
+    <h1>Comment Omni contrôle qui voit quoi</h1>
+    <p>Omni superpose le contrôle d'accès, de l'organisation jusqu'à la cellule individuelle. Ce guide est structuré selon <strong>qui contrôle chaque mécanisme</strong> — d'abord ce que les admins configurent, puis ce que les modelers construisent, puis les patterns multi-tenant avancés. Un fil conducteur traverse l'ensemble : les <strong>user attributes</strong>.</p>
+    <div class="blob" aria-hidden="true">
+      <svg viewBox="0 0 728.69 726.57" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#FFA6DD" d="M728.69,344.84C728.69,147.48,584.88,0,385.02,0c-102.82,0-190.79,39.32-252,104.22,56.92-42.6,129.11-67.32,210.64-67.32,199.86,0,343.67,147.48,343.67,344.84,0,95.31-33.91,179.36-91.67,240.61,82.61-61.82,133.03-161.3,133.03-277.51Z"/>
+        <path fill="#D900D6" d="M41.35,344.84c0-95.31,33.91-179.36,91.67-240.61C50.42,166.05,0,265.52,0,381.73c0,196.29,143.81,344.84,343.67,344.84,102.82,0,190.8-39.32,252-104.22-56.92,42.6-129.11,67.32-210.64,67.32-199.86,0-343.67-148.54-343.67-344.84Z"/>
+        <path fill="#FF5FA2" d="M343.67,36.9c-81.53,0-153.72,24.73-210.64,67.32-57.76,61.26-91.67,145.3-91.67,240.61,0,196.29,143.81,344.84,343.67,344.84,81.53,0,153.73-24.73,210.64-67.32,57.76-61.26,91.67-145.3,91.67-240.61,0-197.35-143.81-344.84-343.67-344.84Z"/>
+        <path fill="#4D122C" d="M379.25,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/>
+        <path fill="#4D122C" d="M607.53,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/>
+        <path fill="#4D122C" d="M409.1,342.07c-7.52,4.25-8.34,12.83,2.88,24.33,11.23,11.5,29.14,23.16,50.19,22.78,21.07-.08,39.86-11.46,51.66-25.65,1.36-1.6,6.37-6.65,6.04-12.46-.19-2.72-2.34-9.88-10.68-9.69-4.37.06-6.62,2.3-11.14,5.98-11.49,8.78-23.99,13.85-36.13,13.91-12.13.16-24.88-5.1-35.17-14.05-5.07-4.41-10.14-9.4-17.65-5.15Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="lg" style="border-top-color:var(--l1)"><div class="n">Niveau 1</div><div class="t">Contrôles admin</div><div class="d">Définis dans les paramètres Org &amp; Connection. Seuls les admins peuvent les modifier — le socle de gouvernance.</div></div>
+    <div class="lg" style="border-top-color:var(--l2)"><div class="n">Niveau 2</div><div class="t">Contrôles du Modeler</div><div class="d">Inscrits dans les model files. Toute personne dotée du role Modeler peut les modifier.</div></div>
+    <div class="lg" style="border-top-color:var(--l4)"><div class="n">Niveau 3</div><div class="t">Architecture avancée</div><div class="d">Patterns multi-tenant / embed : dynamic connections, schemas, model extensions.</div></div>
+    <div class="lg" style="border-top-color:var(--l5)"><div class="n">Niveau 4</div><div class="t">Infrastructure</div><div class="d">SSO, SCIM et OAuth base de données. Configurés une fois ; alimentent automatiquement tout ce qui précède.</div></div>
+  </div>
+
+  <div class="diagram">
+    <div class="dtitle">Où réside chaque contrôle — et qui peut le modifier</div>
+    <div class="grid3">
+      <div class="zone" style="border-color:var(--l1)">
+        <div class="who" style="background:var(--lightpink)">Org Admin uniquement</div>
+        <h5>Org Settings</h5>
+        <ul>
+          <li>Users &amp; invitations</li>
+          <li>User <strong>Groups</strong></li>
+          <li>User <strong>Attributes</strong></li>
+          <li>Custom roles</li>
+          <li>Valeurs par défaut des content permissions</li>
+          <li>SSO · SCIM · OAuth</li>
+        </ul>
+      </div>
+      <div class="zone" style="border-color:var(--l2)">
+        <div class="who" style="background:var(--lightblue)">Connection Admin uniquement</div>
+        <h5>Connection Settings</h5>
+        <ul>
+          <li>Auth base de données (service account <em>ou</em> OAuth)</li>
+          <li>Included schemas (ce qu'Omni ingère)</li>
+          <li><strong>Base access role</strong> (le socle)</li>
+          <li>Overrides <strong>model access</strong></li>
+          <li>Dynamic connections / environments</li>
+        </ul>
+      </div>
+      <div class="zone" style="border-color:var(--l3)">
+        <div class="who" style="background:var(--lightorange)">Role Modeler</div>
+        <h5>Model files</h5>
+        <ul>
+          <li><span class="mono">included_schemas</span> / <span class="mono">included_views</span> / <span class="mono">ignored_views</span></li>
+          <li><span class="mono">access_filters</span> (rows)</li>
+          <li><span class="mono">access_grants</span> (topics/fields)</li>
+          <li><span class="mono">dynamic_schemas</span></li>
+          <li><span class="mono">dynamic_shared_extensions</span></li>
+          <li>Champs topic-scoped</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-bottom:0"><strong>Pourquoi cette séparation compte :</strong> les paramètres Org et Connection sont réservés aux admins. Tout ce qui se trouve dans les model files peut être modifié par quiconque détient le role <strong>Modeler</strong> — une grande partie de la gouvernance consiste donc à décider <em>qui obtient le role Modeler</em>. Cette question réapparaît au niveau 2.</p>
+  </div>
+
+  <div class="diagram">
+    <div class="dtitle">La vue globale — les user attributes sont le fil conducteur</div>
+    <div style="display:grid; grid-template-columns:1fr 60px 200px 60px 1fr; align-items:center; gap:10px;">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="node"><div class="nh">Identity Provider</div><div class="nd">Okta / Entra — via SAML + SCIM</div></div>
+        <div class="node"><div class="nh">URL d'embed</div><div class="nd">HMAC signé, attributes injectés à la session</div></div>
+        <div class="node"><div class="nh">Manuel / API</div><div class="nd">Défini sur un user ou un group dans Omni</div></div>
+      </div>
+      <div style="text-align:center" class="arrow">→</div>
+      <div class="node" style="background:var(--deep); color:var(--warm); border-color:var(--deep); text-align:center; padding:20px 14px;">
+        <div class="nh" style="color:var(--warm); font-size:1.15rem;">User Attributes</div>
+        <div class="nd" style="color:var(--lightpink);">paires clé–valeur, ex. <span class="mono">region = "West"</span>. Incluent l'attribut système <span class="mono">omni_user_groups</span>. Résolus <strong style="color:var(--warm)">au moment de la query</strong>.</div>
+      </div>
+      <div style="text-align:center" class="arrow">→</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="node" style="border-color:var(--l3)"><div class="nh">Access filters</div><div class="nd">→ clause WHERE row-level</div></div>
+        <div class="node" style="border-color:var(--l3)"><div class="nh">Access grants</div><div class="nd">→ visibilité topic / field</div></div>
+        <div class="node" style="border-color:var(--l4)"><div class="nh">Routage de connection</div><div class="nd">→ quelles credentials DB (dynamic connections)</div></div>
+        <div class="node" style="border-color:var(--l4)"><div class="nh">Routage de schema</div><div class="nd">→ quel schema (dynamic schemas)</div></div>
+        <div class="node" style="border-color:var(--l4)"><div class="nh">Routage de model</div><div class="nd">→ quel extension model (shared extensions)</div></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:16px; margin-bottom:0;">Une même valeur d'attribute peut simultanément filtrer des rows, verrouiller un topic, choisir un warehouse role, résoudre un schema et sélectionner un tenant model — le tout dans une seule query. Chaque section ci-dessous s'appuie sur ce schéma.</p>
+  </div>
+</section>
+
+<!-- ================= LAYER 1 · ADMIN ================= -->
+<div class="L1">
+<div class="layerhead">
+  <span class="lnum">Niveau 1</span>
+  <h2>Contrôles admin — le socle de gouvernance</h2>
+  <span class="sub">Définis dans les paramètres Org &amp; Connection · seuls les admins peuvent les modifier</span>
+</div>
+
+<!-- 1. Org Admin -->
+<div class="acc open" id="s1" data-spy>
+  <div class="acc-head"><span class="snum">1</span><span class="stitle">Administration au niveau de l'organisation</span><span class="stag">Admin</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Le sommet de la hiérarchie. Les <strong>Org Admins</strong> gèrent les users, les roles, les connections et l'ensemble des paramètres ci-dessous. Ce sont les seuls à pouvoir configurer la plupart des fonctionnalités de ce guide — presque tout ce qui suit découle donc d'une décision admin.</p>
+    <div class="diagram">
+      <div class="dtitle">Où se situe l'admin</div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+        <div class="node" style="background:var(--deep); color:var(--warm); border-color:var(--deep); width:min(420px,100%); text-align:center;"><div class="nh" style="color:var(--warm)">Organization Admin</div><div class="nd" style="color:var(--lightpink)">Users · Roles · Connections · Auth · Valeurs par défaut du content · Attributes</div></div>
+        <div class="arrow" style="transform:rotate(90deg)">→</div>
+        <div class="flowrow" style="justify-content:center; width:100%;">
+          <div class="node" style="width:200px; text-align:center;"><div class="nh">Connections &amp; Models</div><div class="nd">quelles données existent</div></div>
+          <div class="node" style="width:200px; text-align:center;"><div class="nh">Users, Groups &amp; Attributes</div><div class="nd">qui ils sont</div></div>
+          <div class="node" style="width:200px; text-align:center;"><div class="nh">Content &amp; Folders</div><div class="nd">ce qu'ils voient dans le Hub</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/administration/users/index" target="_blank" rel="noopener">Vue d'ensemble des users</a>
+      <a href="https://docs.omni.co/administration/users/permissions-reference" target="_blank" rel="noopener">Référence des permissions</a>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Connection Setup & Schema Restriction -->
+<div class="acc open" id="s2" data-spy>
+  <div class="acc-head"><span class="snum">2</span><span class="stitle">Configuration de connection &amp; restriction de schema / view</span><span class="stag">Setup</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Lorsque vous connectez un warehouse, vous prenez des décisions de gouvernance qui plafonnent ce qu'Omni pourra <em>un jour</em> exposer — avant même qu'un role, un filter ou un grant ne s'applique. Il existe <strong>deux façons de limiter la surface exposée</strong>, utilisables indépendamment ou conjointement.</p>
+    <div class="diagram">
+      <div class="dtitle">Deux options, un même objectif — restreindre ce qui est atteignable</div>
+      <div class="grid2">
+        <div class="node" style="border-color:var(--l2)">
+          <div class="nh">① À la configuration — niveau connection</div>
+          <div class="nd" style="font-size:.85rem">Décidez <strong>ce que les credentials de la connection peuvent voir</strong>. Les grants warehouse que vous accordez au service account, plus les <strong>included schemas</strong> de la connection, font qu'Omni n'ingère jamais ce que la credential ne peut atteindre. <em>Modifiable uniquement par un Connection Admin.</em></div>
+        </div>
+        <div class="node" style="border-color:var(--l3)">
+          <div class="nh">② Après — niveau model</div>
+          <div class="nd" style="font-size:.85rem">Affinez ce qui apparaît dans les workbooks avec <span class="mono">included_schemas</span> / <span class="mono">ignored_schemas</span> et <span class="mono">included_views</span> / <span class="mono">ignored_views</span>. <em>Réside dans le model, donc toute personne dotée du role Modeler peut le modifier.</em></div>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="dtitle">L'entonnoir de restriction — warehouse → workbook</div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <div class="node" style="width:min(560px,100%); text-align:center; border-color:var(--midgray)"><div class="nh">Warehouse</div><div class="nd">tous les schemas &amp; tables existants</div></div>
+        <div class="arrow" style="transform:rotate(90deg)">→</div>
+        <div class="node" style="width:min(480px,100%); text-align:center; border-color:var(--l2)"><div class="nh">Credentials de connection + included schemas</div><div class="nd">ce qu'Omni peut ingérer tout court — Connection Admin</div></div>
+        <div class="arrow" style="transform:rotate(90deg)">→</div>
+        <div class="node" style="width:min(400px,100%); text-align:center; border-color:var(--l3)"><div class="nh">Model · included_schemas / ignored_schemas</div><div class="nd">quels schemas apparaissent dans ce model — Modeler</div></div>
+        <div class="arrow" style="transform:rotate(90deg)">→</div>
+        <div class="node" style="width:min(320px,100%); text-align:center; border-color:var(--deep); background:var(--lightgray)"><div class="nh">Model · included_views / ignored_views</div><div class="nd">quelles tables apparaissent dans les workbooks — Modeler</div></div>
+      </div>
+    </div>
+    <div class="yamlwrap">
+      <button class="yamltoggle"><span class="yc">+</span><span class="yl">Afficher le YAML</span></button>
+<pre class="yaml"><span class="c"># model file — l'option « après / niveau model »</span>
+<span class="k">included_schemas</span>: [<span class="s">analytics</span>, <span class="s">marketing</span>]
+<span class="k">ignored_schemas</span>: [<span class="s">raw</span>, <span class="s">staging</span>]
+
+<span class="k">included_views</span>: [<span class="s">orders</span>, <span class="s">customers</span>, <span class="s">products</span>]
+<span class="c"># — ou l'inverse —</span>
+<span class="k">ignored_views</span>: [<span class="s">internal_audit_log</span>, <span class="s">pii_raw</span>]</pre>
+    </div>
+    <div class="callout gov">
+      <div class="body"><h4>Point de gouvernance — qui peut déplacer le mur ?</h4><p style="margin-bottom:0">La restriction au niveau connection (credentials, included schemas) est réservée aux <strong>Connection Admins</strong>. La restriction au niveau model réside dans les model files, donc <strong>toute personne dotée du role Modeler</strong> peut l'élargir ou la resserrer. Si un schema ne doit jamais être atteignable, restreignez-le au niveau de la connection ou dans le grant warehouse — ne comptez pas sur <span class="mono">ignored_views</span> seul, puisqu'un modeler pourrait le retirer.</p></div>
+    </div>
+    <div class="callout tip">
+      <div class="ci"><svg viewBox="0 0 728.69 726.57"><path fill="#FFB331" d="M343.67,36.9c-81.53,0-153.72,24.73-210.64,67.32-57.76,61.26-91.67,145.3-91.67,240.61,0,196.29,143.81,344.84,343.67,344.84,81.53,0,153.73-24.73,210.64-67.32,57.76-61.26,91.67-145.3,91.67-240.61,0-197.35-143.81-344.84-343.67-344.84Z"/><path fill="#4D122C" d="M379.25,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#4D122C" d="M607.53,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#4D122C" d="M409.1,342.07c-7.52,4.25-8.34,12.83,2.88,24.33,11.23,11.5,29.14,23.16,50.19,22.78,21.07-.08,39.86-11.46,51.66-25.65,1.36-1.6,6.37-6.65,6.04-12.46-.19-2.72-2.34-9.88-10.68-9.69-4.37.06-6.62,2.3-11.14,5.98-11.49,8.78-23.99,13.85-36.13,13.91-12.13.16-24.88-5.1-35.17-14.05-5.07-4.41-10.14-9.4-17.65-5.15Z"/></svg></div>
+      <div class="body"><h4>Choix d'auth : service account ou OAuth</h4><p style="margin-bottom:0">Une connection peut s'authentifier avec un <strong>service account</strong> partagé (une seule credential pour tout le monde) ou avec l'<strong>OAuth base de données</strong> (les queries de chaque user s'exécutent sous son propre warehouse role). L'OAuth est le pendant, au niveau identité, des dynamic connections — c'est ainsi que vous obtenez une véritable attribution par user au niveau du warehouse. Nous l'abordons brièvement ici ; voir <strong>Niveau 4 · Infrastructure</strong> pour le détail. <a href="https://docs.omni.co/connect-data/oauth/snowflake/native" target="_blank" rel="noopener">Snowflake OAuth →</a></p></div>
+    </div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/connect-data/schema-restriction" target="_blank" rel="noopener">Restriction de schema de connection</a>
+      <a href="https://docs.omni.co/modeling/models/included-schemas" target="_blank" rel="noopener">included_schemas</a>
+      <a href="https://docs.omni.co/modeling/models/ignored-schemas" target="_blank" rel="noopener">ignored_schemas</a>
+      <a href="https://docs.omni.co/modeling/models/included-views" target="_blank" rel="noopener">included_views</a>
+      <a href="https://docs.omni.co/modeling/models/ignored-views" target="_blank" rel="noopener">ignored_views</a>
+      <a href="https://docs.omni.co/connect-data/oauth/snowflake/native" target="_blank" rel="noopener">OAuth base de données</a>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Connection Roles -->
+<div class="acc open" id="s3" data-spy>
+  <div class="acc-head"><span class="snum">3</span><span class="stitle">Connection Roles — que peuvent <em>faire</em> les users ?</span><span class="stag">Contrôle principal</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Le mécanisme principal de contrôle d'accès. <strong>Six roles</strong> définissent les actions qu'un user peut effectuer sur une connection, du moins au plus permissif. Chaque role est un sur-ensemble strict de celui qui le précède.</p>
+    <div class="diagram">
+      <div class="dtitle">Les six connection roles — du moins → au plus permissif</div>
+      <div class="ladder">
+        <div class="rung r0"><div class="rname"><span class="lvl">0</span>No Access</div><div class="rcap">Ne peut ni voir de contenu, ni faire de query, ni modifier quoi que ce soit sur la connection.</div></div>
+        <div class="rung"><div class="rname"><span class="lvl">1</span>Viewer</div><div class="rcap">Voit uniquement les dashboards construits sur des <strong>topics</strong>. Ne peut ni faire de query ni modifier. <span class="tiermark" style="background:var(--lightgray)">Licence Viewer</span></div></div>
+        <div class="rung"><div class="rname"><span class="lvl">2</span>Restricted Querier</div><div class="rcap">Crée/édite des workbooks &amp; dashboards et exécute des queries basées sur des topics (UI et AI) — mais <strong>pas de SQL</strong>, pas d'édition du model. <span class="tiermark" style="background:var(--lightblue)">Licence Standard</span></div></div>
+        <div class="rung"><div class="rname"><span class="lvl">3</span>Querier</div><div class="rcap">Tout ce que fait le Restricted Querier, <strong>plus l'écriture de SQL</strong> et l'exécution de toutes les queries. <span class="tiermark" style="background:var(--lightblue)">Licence Standard</span></div></div>
+        <div class="rung"><div class="rname"><span class="lvl">4</span>Modeler</div><div class="rcap">Tout ce que fait le Querier, plus <strong>l'édition directe du shared model</strong> &amp; le merge des branches. <span class="tiermark" style="background:var(--lightpink)">Admin / Developer</span></div></div>
+        <div class="rung"><div class="rname"><span class="lvl">5</span>Connection Admin</div><div class="rcap">Tout ce que fait le Modeler, plus <strong>l'édition des connection settings &amp; permissions</strong>. <span class="tiermark" style="background:var(--lightpink)">Admin / Developer</span></div></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="node" style="border-color:var(--deep)"><div class="nh">Base Access Role</div><div class="nd" style="font-size:.84rem">Fixe le <strong>socle</strong> pour tous les users de la connection — le role minimum dont chacun dispose par défaut.</div></div>
+      <div class="node" style="border-color:var(--deep)"><div class="nh">Override Model Access</div><div class="nd" style="font-size:.84rem">Élève des users ou groups spécifiques <strong>au-dessus</strong> du socle sur certains models. Vous ne pouvez accorder ici qu'un role <em>égal ou plus</em> permissif — le base role l'emporte sur tout ce qui est moins permissif.</div></div>
+    </div>
+    <div class="whenbox"><span class="wh">Les niveaux de licence suivent le role</span><br>Le <strong>role le plus élevé d'un user, toutes connections confondues</strong>, détermine son niveau de licence : Viewer → Viewer, Restricted Querier / Querier → Standard, Modeler / Connection Admin → Admin&nbsp;(Developer).</div>
+
+    <div style="margin-top:18px;">
+      <div class="dtitle" style="color:var(--deep); font-size:.74rem;">Matrices de capacités complètes — dépliez pour voir exactement ce que chaque role peut faire</div>
+
+      <button class="matoggle"><span class="yc">+</span><span class="yl" data-show="Documents" data-hide="Documents ▲">Documents</span></button>
+      <div class="matrix"><table class="omni">
+        <tr><th>Permission</th><th class="center">No&nbsp;access</th><th class="center">Viewer</th><th class="center">Restricted&nbsp;querier</th><th class="center">Querier</th><th class="center">Modeler</th><th class="center">Conn&nbsp;admin</th></tr>
+        <tr><td>Créer des documents</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Voir les noms des documents sur la page d'accueil</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+      </table></div>
+
+      <button class="matoggle"><span class="yc">+</span><span class="yl" data-show="Workbooks" data-hide="Workbooks ▲">Workbooks</span></button>
+      <div class="matrix"><table class="omni">
+        <tr><th>Permission</th><th class="center">No&nbsp;access</th><th class="center">Viewer</th><th class="center">Restricted&nbsp;querier</th><th class="center">Querier</th><th class="center">Modeler</th><th class="center">Conn&nbsp;admin</th></tr>
+        <tr><td>Accéder aux workbooks</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Importer des fichiers CSV &amp; XLSX</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Exécuter des queries basées sur des topics</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Exécuter toutes les queries</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Créer &amp; exécuter des queries SQL</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Voir les résultats des queries SQL</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Utiliser les fonctions &amp; formules</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Créer &amp; éditer des visualisations</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Utiliser AI query / AI calculations</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+      </table></div>
+
+      <button class="matoggle"><span class="yc">+</span><span class="yl" data-show="Dashboards" data-hide="Dashboards ▲">Dashboards</span></button>
+      <div class="matrix"><table class="omni">
+        <tr><th>Permission</th><th class="center">No&nbsp;access</th><th class="center">Viewer</th><th class="center">Restricted&nbsp;querier</th><th class="center">Querier</th><th class="center">Modeler</th><th class="center">Conn&nbsp;admin</th></tr>
+        <tr><td>Accéder aux dashboards</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Créer &amp; éditer des dashboards</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Voir les charts basés sur des topics</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Voir les charts non basés sur des topics</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Télécharger</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Créer des schedules &amp; alertes</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Utiliser les filters &amp; controls</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Utiliser la fonctionnalité de drill</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+      </table></div>
+
+      <button class="matoggle"><span class="yc">+</span><span class="yl" data-show="Modeling" data-hide="Modeling ▲">Modeling</span></button>
+      <div class="matrix"><table class="omni">
+        <tr><th>Permission</th><th class="center">No&nbsp;access</th><th class="center">Viewer</th><th class="center">Restricted&nbsp;querier</th><th class="center">Querier</th><th class="center">Modeler</th><th class="center">Conn&nbsp;admin</th></tr>
+        <tr><td>Préparer (stage) les changements du workbook model</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Accéder au Content Validator</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Préparer (stage) les changements du shared model via branch</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Éditer directement le shared data model</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Rafraîchir le schema (connection single-model)</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Rafraîchir le schema (connection multi-model)</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td></tr>
+        <tr><td>Éditer les connection settings</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td></tr>
+      </table></div>
+
+      <button class="matoggle"><span class="yc">+</span><span class="yl" data-show="Branches" data-hide="Branches ▲">Branches</span></button>
+      <div class="matrix"><table class="omni">
+        <tr><th>Permission</th><th class="center">No&nbsp;access</th><th class="center">Viewer</th><th class="center">Restricted&nbsp;querier</th><th class="center">Querier</th><th class="center">Modeler</th><th class="center">Conn&nbsp;admin</th></tr>
+        <tr><td>Voir les branches</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Créer des branches</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Merger les branches</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+      </table></div>
+
+      <button class="matoggle"><span class="yc">+</span><span class="yl" data-show="Administration" data-hide="Administration ▲">Administration</span></button>
+      <div class="matrix"><table class="omni">
+        <tr><th>Permission</th><th class="center">No&nbsp;access</th><th class="center">Viewer</th><th class="center">Restricted&nbsp;querier</th><th class="center">Querier</th><th class="center">Modeler</th><th class="center">Conn&nbsp;admin</th></tr>
+        <tr><td>Gérer les connection permissions</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td></tr>
+        <tr><td>Gérer les connection settings</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td></tr>
+      </table><p class="small" style="margin:8px 0 0">Remarque : l'invitation et la gestion des users relèvent des <strong>Organization Admins</strong>, indépendamment des connection roles.</p></div>
+    </div>
+
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/administration/users/permissions" target="_blank" rel="noopener">Configuration des permissions</a>
+      <a href="https://docs.omni.co/administration/users/permissions-reference" target="_blank" rel="noopener">Matrice de référence</a>
+      <a href="https://docs.omni.co/administration/users/permissions-scenarios" target="_blank" rel="noopener">Scénarios courants</a>
+      <a href="https://docs.omni.co/administration/users/permissions-troubleshooting" target="_blank" rel="noopener">Dépannage</a>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Custom Roles -->
+<div class="acc" id="s4" data-spy>
+  <div class="acc-head"><span class="snum">4</span><span class="stitle">Custom Roles — jeux de capacités sur mesure</span><span class="stag">Admin</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Créez des variantes de role qui <strong>héritent d'un base role</strong> mais <strong>restreignent des capacités précises</strong> — par exemple un role « Querier, No Upload ». Assignez-les comme n'importe quel role standard : à des users, à des groups, ou comme base connection role.</p>
+    <div class="diagram">
+      <div class="dtitle">Custom role = base role − capacités précises</div>
+      <div class="flowrow" style="align-items:stretch;">
+        <div class="node" style="flex:1; text-align:center; border-color:var(--l2)"><div class="nh">Querier</div><div class="nd">Query sur topics + écriture SQL + import de données + schedule…</div></div>
+        <div class="arrow">−</div>
+        <div class="node" style="flex:.8; text-align:center; background:var(--lightorange); border-color:var(--orange)"><div class="nh">Import de données</div><div class="nd">capacité retirée</div></div>
+        <div class="arrow">=</div>
+        <div class="node" style="flex:1; text-align:center; background:var(--lightgray); border-color:var(--deep)"><div class="nh">« Querier — No Upload »</div><div class="nd">custom role assignable</div></div>
+      </div>
+    </div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/administration/users/custom-roles" target="_blank" rel="noopener">Custom roles</a>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Content Permissions -->
+<div class="acc" id="s5" data-spy>
+  <div class="acc-head"><span class="snum">5</span><span class="stitle">Content Permissions — que peuvent <em>voir</em> les users ?</span><span class="stag">Accès au Hub</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Distinctes des connection roles, les content permissions régissent l'accès à des <strong>documents et folders</strong> précis dans le Hub. Omni utilise <strong>quatre</strong> content roles. Les permissions de folder se propagent au contenu imbriqué, et les roles peuvent être assignés à des individus ou à des <strong>groups</strong> entiers (voir la section suivante) — c'est pourquoi l'appartenance à un group est le levier concret pour décider « qui voit quels dashboards ».</p>
+    <div class="diagram">
+      <div class="dtitle">Les quatre content roles</div>
+      <table class="omni">
+        <tr><th>Capacité</th><th class="center">No Access</th><th class="center">Viewer</th><th class="center">Editor</th><th class="center">Manager</th></tr>
+        <tr><td>Voir les dashboards</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Voir &amp; explorer les workbooks</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Mettre à jour dashboards &amp; workbooks</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Supprimer les folders qu'ils ont créés</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Gérer les permissions sur le contenu</td><td class="center no">✕</td><td class="center no">✕</td><td class="center no">✕</td><td class="center yes">✓</td></tr>
+      </table>
+      <hr class="sep">
+      <div class="dtitle">Les permissions de folder se propagent — et ne peuvent devenir que <em>plus</em> permissives en descendant</div>
+      <div style="font-family:var(--mono); font-size:.82rem; line-height:1.9;">
+        📁 <strong>Folder 1</strong> — <span class="pill" style="border-color:var(--midgray)">No access</span><br>
+        &nbsp;&nbsp;&nbsp;├─ 📄 Document A — <span class="pill" style="border-color:var(--blue)">Viewer ou plus</span><br>
+        &nbsp;&nbsp;&nbsp;└─ 📁 Subfolder 1 — <span class="pill" style="border-color:var(--midgray)">No access</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ 📄 Document B — <span class="pill" style="border-color:var(--orange)">Editor ou plus</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ 📁 Subfolder 2 — <span class="pill" style="border-color:var(--green)">Manager</span>
+      </div>
+      <p class="small" style="margin-bottom:0">Le contenu imbriqué hérite du role du parent et peut être relevé, jamais abaissé. Les <em>noms</em> des folders restent toujours visibles s'ils contiennent quelque chose auquel le user a accès.</p>
+    </div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/share/index" target="_blank" rel="noopener">Partage de contenu</a>
+      <a href="https://docs.omni.co/content/organize" target="_blank" rel="noopener">Organiser le contenu</a>
+      <a href="https://docs.omni.co/administration/content-permissions" target="_blank" rel="noopener">Paramètres des content permissions</a>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Groups + Attributes -->
+<div class="acc" id="s6" data-spy>
+  <div class="acc-head"><span class="snum">6</span><span class="stitle">User Groups + User Attributes</span><span class="stag">Briques de base</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Ces deux fonctionnalités opèrent à des <strong>niveaux différents</strong> mais sont profondément complémentaires. Les groups contrôlent le niveau <strong>contenu &amp; capacités</strong> (ce à quoi un user peut accéder dans le produit) ; les attributes contrôlent le niveau <strong>données</strong> (les données qu'un user voit lorsqu'il fait une query). C'est la dernière brique admin — tout le niveau 2 les met à l'œuvre.</p>
+    <div class="diagram">
+      <div class="dtitle">Deux niveaux, un même user</div>
+      <div class="grid2">
+        <div class="node" style="border-color:var(--pink)">
+          <div class="nh">User Groups</div>
+          <div class="nd" style="font-size:.85rem">Cohortes nommées — ex. <span class="mono">Sales Team East</span>, <span class="mono">Finance Admins</span>. Assignez un connection role au <strong>group entier</strong> ; accordez des permissions de folder/document à un group en une seule étape. Les nouveaux membres héritent automatiquement de tout. Peuvent être <strong>synchronisés depuis votre IdP via SCIM</strong>.</div>
+        </div>
+        <div class="node" style="border-color:var(--blue)">
+          <div class="nh">User Attributes</div>
+          <div class="nd" style="font-size:.85rem">Paires clé–valeur sur des users individuels — ex. <span class="mono">region = "West"</span>, <span class="mono">customer_id = "acme"</span>. Alimentent les access filters, access grants, le routage de connection, la résolution de schema et le routage de model — <strong>le tout au moment de la query</strong>.</div>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="dtitle">Définir un group dans l'UI → l'utiliser comme attribute dans le model</div>
+      <div class="flowrow" style="align-items:stretch;">
+        <div class="node" style="flex:1; min-width:170px; border-color:var(--pink)"><div class="nh">1 · Créer un group</div><div class="nd">Dans l'UI, créez un group <span class="mono">Blob Sales</span> et ajoutez des membres.</div></div>
+        <div class="arrow">→</div>
+        <div class="node" style="flex:1.1; min-width:190px; border-color:var(--deep); background:var(--lightgray)"><div class="nh">2 · L'attribut système apparaît</div><div class="nd"><span class="mono">omni_user_groups</span> contient automatiquement les groups de chaque user sous forme de liste séparée par des virgules — aucun attribute manuel requis.</div></div>
+        <div class="arrow">→</div>
+        <div class="node" style="flex:1.1; min-width:190px; border-color:var(--blue)"><div class="nh">3 · Le référencer dans le model</div><div class="nd">Utilisez <span class="mono">omni_user_groups</span> comme <span class="mono">user_attribute</span> dans un access grant ou un access filter — ainsi un <em>group UI</em> pilote la sécurité au niveau <em>données</em>.</div></div>
+      </div>
+      <hr class="sep">
+      <div class="dtitle">Une règle entièrement composée</div>
+      <div class="flowrow" style="align-items:stretch;">
+        <div class="node" style="flex:1; min-width:170px; border-color:var(--pink)"><div class="nh">Group → role</div><div class="nd">L'appartenance accorde le connection role qui permet au user de faire une query <em>tout court</em>.</div></div>
+        <div class="arrow">+</div>
+        <div class="node" style="flex:1; min-width:170px; border-color:var(--blue)"><div class="nh">Attribute → limite de données</div><div class="nd">Un attribute restreint ensuite <em>quels rows / topics</em> à l'intérieur de cette query.</div></div>
+        <div class="arrow">=</div>
+        <div class="node" style="flex:1.4; min-width:200px; border-color:var(--deep); background:var(--lightgray)"><div class="nh">Résultat</div><div class="nd">« Les users du group <strong>Finance</strong> obtiennent le role Querier <strong>et</strong> voient le topic <span class="mono">finance_data</span> <strong>et</strong> uniquement les rows où <span class="mono">company_id = tenant</span>. »</div></div>
+      </div>
+    </div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/administration/users/groups" target="_blank" rel="noopener">Groups</a>
+      <a href="https://docs.omni.co/administration/users/attributes" target="_blank" rel="noopener">User attributes</a>
+      <a href="https://docs.omni.co/administration/users/permissions" target="_blank" rel="noopener">Configuration des permissions</a>
+    </div>
+  </div>
+</div>
+</div><!-- /L1 -->
+
+<!-- ================= LAYER 2 · MODELER ================= -->
+<div class="L2">
+<div class="layerhead">
+  <span class="lnum">Niveau 2</span>
+  <h2>Contrôles du Modeler — les attributes à l'œuvre</h2>
+  <span class="sub">Inscrits dans les model files · modifiables par quiconque détient le role Modeler</span>
+</div>
+
+<div class="callout note">
+  <div class="body" style="font-size:.9rem;"><p style="margin-bottom:0">Ces deux mécanismes sont l'endroit où les <strong>user attributes</strong> de la section 6 font réellement leur travail — filtrer les rows et verrouiller les fields au moment de la query. Comme ils résident dans les model files, rappelez-vous le point de gouvernance de la section 2 : <strong>quiconque détient le role Modeler peut les modifier.</strong></p></div>
+</div>
+
+<!-- 7. Access Filters -->
+<div class="acc" id="s7" data-spy>
+  <div class="acc-head"><span class="snum">7</span><span class="stitle">Access Filters — sécurité row-level</span><span class="stag">Rows</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Défini au niveau du <strong>topic</strong>, un access filter injecte une <strong>clause WHERE</strong> qui compare la valeur d'un field à la valeur d'attribute du user qui exécute la query. Un commercial ne voit que ses rows ; un client ne voit que les données de son tenant. <span class="mono">values_for_unfiltered</span> permet aux admins de le contourner, et un default au niveau model peut appliquer automatiquement le même filter à chaque topic.</p>
+    <div class="diagram">
+      <div class="dtitle">Comment un row filter est appliqué au moment de la query</div>
+      <div class="flowrow" style="align-items:stretch;">
+        <div class="node" style="flex:1; min-width:150px; border-color:var(--blue)"><div class="nh">User attribute</div><div class="nd"><span class="mono">brand_name = "Acme"</span></div></div>
+        <div class="arrow">→</div>
+        <div class="node" style="flex:1.1; min-width:180px; border-color:var(--l3)"><div class="nh">access_filter sur le topic</div><div class="nd">rapproche <span class="mono">products.brand</span> de l'attribute</div></div>
+        <div class="arrow">→</div>
+        <div class="node" style="flex:1.3; min-width:200px; border-color:var(--deep); background:var(--black); color:var(--warm)"><div class="nh" style="color:var(--warm)">Le SQL généré gagne…</div><div class="nd" style="color:var(--lightgreen)"><span class="mono">WHERE products.brand = 'Acme'</span></div></div>
+      </div>
+      <p class="small" style="margin-bottom:0">Si la valeur d'attribute du user figure dans <span class="mono">values_for_unfiltered</span> (ex. <span class="mono">all_brands</span>), aucune clause WHERE n'est ajoutée — il voit tout.</p>
+    </div>
+    <div class="yamlwrap">
+      <button class="yamltoggle"><span class="yc">+</span><span class="yl">Afficher le YAML</span></button>
+<pre class="yaml"><span class="c"># dans une définition de topic</span>
+<span class="k">access_filters</span>:
+  - <span class="k">field</span>: <span class="s">products.brand</span>
+    <span class="k">user_attribute</span>: <span class="s">brand_name</span>
+    <span class="k">values_for_unfiltered</span>: [<span class="s">all_brands</span>]   <span class="c"># bypass admin</span>
+    <span class="k">enable_sql_like_wildcards</span>: <span class="p">true</span>       <span class="c"># optionnel, autorise le matching %</span></pre>
+    </div>
+    <div class="callout note" style="margin-top:6px;">
+      <div class="body"><strong>Piège :</strong> chaque user doit avoir une valeur non nulle pour tout access filter qui lui est assigné, et ne mettez pas la valeur <em>par défaut</em> de l'attribute dans <span class="mono">values_for_unfiltered</span> — cela retirerait silencieusement le filtre pour tout le monde.</div>
+    </div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/modeling/topics/parameters/access-filters" target="_blank" rel="noopener">Access filters</a>
+      <a href="https://docs.omni.co/modeling/models/default-topic-access-filters" target="_blank" rel="noopener">Default topic access filters</a>
+      <a href="https://docs.omni.co/modeling/develop/data-access-control" target="_blank" rel="noopener">Guide du data access control</a>
+    </div>
+  </div>
+</div>
+
+<!-- 8. Access Grants -->
+<div class="acc" id="s8" data-spy>
+  <div class="acc-head"><span class="snum">8</span><span class="stitle">Access Grants — visibilité des topics et fields</span><span class="stag">Topics &amp; fields</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Les access grants reposent sur une <strong>configuration en deux parties, réparties sur deux fichiers</strong> : vous <strong>définissez</strong> le grant une fois dans le model file, puis vous l'<strong>appliquez</strong> avec <span class="mono">required_access_grants</span> sur un topic, une dimension ou une measure. Un user ne voit l'objet que si sa valeur d'attribute correspond à l'une des <span class="mono">allowed_values</span> du grant. Là où les access filters masquent des <em>rows</em>, les access grants masquent l'<em>objet lui-même</em>.</p>
+    <div class="diagram">
+      <div class="dtitle">Deux fichiers qui fonctionnent ensemble</div>
+      <div class="flowrow" style="align-items:stretch;">
+        <div class="node" style="flex:1; border-color:var(--pink)"><div class="nh">Fichier A · model file</div><div class="nd"><strong>Définir</strong> le grant : nommez-le, pointez-le vers un <span class="mono">user_attribute</span>, listez les <span class="mono">allowed_values</span>.</div></div>
+        <div class="arrow">→</div>
+        <div class="node" style="flex:1; border-color:var(--blue)"><div class="nh">Fichier B · view <em>ou</em> topic file</div><div class="nd"><strong>L'appliquer</strong> avec <span class="mono">required_access_grants</span> sur l'objet que vous souhaitez verrouiller.</div></div>
+      </div>
+      <hr class="sep">
+      <div class="dtitle">Combiner des grants — OU (|) et ET (&amp;)</div>
+      <div class="flowrow">
+        <span class="pill" style="border-color:var(--blue)"><span class="mono">[marketing|sales]</span></span><span class="small">→ dans marketing <em>OU</em> sales</span>
+        <span style="width:22px"></span>
+        <span class="pill" style="border-color:var(--deep)"><span class="mono">[marketing|sales&amp;product]</span></span><span class="small">→ (marketing OU sales) <em>ET</em> product</span>
+      </div>
+    </div>
+    <div class="yamlwrap">
+      <button class="yamltoggle"><span class="yc">+</span><span class="yl">Afficher le YAML</span></button>
+      <div class="yamlgroup">
+        <span class="fname">Fichier A — model file (définir une fois)</span>
+<pre class="yaml"><span class="k">access_grants</span>:
+  <span class="k">region_access</span>:
+    <span class="k">user_attribute</span>: <span class="s">region</span>
+    <span class="k">allowed_values</span>: [<span class="s">California</span>, <span class="s">Pennsylvania</span>]
+    <span class="k">access_boostable</span>: <span class="p">false</span>
+  <span class="k">blob_sales_access</span>:
+    <span class="k">user_attribute</span>: <span class="s">omni_user_groups</span>   <span class="c"># piloter un grant depuis un group UI</span>
+    <span class="k">allowed_values</span>: [<span class="s">Blob Sales</span>]
+    <span class="k">access_boostable</span>: <span class="p">true</span>            <span class="c"># laisser AccessBoost contourner pour les docs partagés</span></pre>
+        <span class="fname">Fichier B — view ou topic file (appliquer là où vous voulez le verrou)</span>
+<pre class="yaml"><span class="c"># sur un topic — masque le topic entier :</span>
+<span class="k">required_access_grants</span>: [<span class="s">region_access</span>]
+
+<span class="c"># sur une measure définie dans un view file :</span>
+<span class="k">total_budget</span>:
+  <span class="k">required_access_grants</span>: [<span class="s">blob_sales_access</span>]</pre>
+      </div>
+    </div>
+    <div class="callout note" style="margin-top:6px;">
+      <div class="body"><h4>Où résident les fields verrouillés ?</h4><p style="margin-bottom:0">Vous pouvez appliquer un grant à n'importe quel objet que vous pouvez définir — un field dans un <strong>view file</strong> partagé, un <strong>topic</strong> entier, ou un field créé en <strong>topic-scoped</strong> pour qu'il ne touche jamais la shared view. Cette dernière option (le paramètre de topic <span class="mono">views:</span>) est traitée en <strong>section 11</strong> et constitue la façon propre d'ajouter une measure verrouillée, spécifique à un tenant, sans éditer les shared model files.</p></div>
+    </div>
+    <div class="callout embed" style="margin-top:6px;">
+      <div class="ci"><svg viewBox="0 0 728.69 726.57"><path fill="#0F9BFF" d="M343.67,36.9c-81.53,0-153.72,24.73-210.64,67.32-57.76,61.26-91.67,145.3-91.67,240.61,0,196.29,143.81,344.84,343.67,344.84,81.53,0,153.73-24.73,210.64-67.32,57.76-61.26,91.67-145.3,91.67-240.61,0-197.35-143.81-344.84-343.67-344.84Z"/><path fill="#fff" d="M379.25,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#fff" d="M607.53,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#fff" d="M409.1,342.07c-7.52,4.25-8.34,12.83,2.88,24.33,11.23,11.5,29.14,23.16,50.19,22.78,21.07-.08,39.86-11.46,51.66-25.65,1.36-1.6,6.37-6.65,6.04-12.46-.19-2.72-2.34-9.88-10.68-9.69-4.37.06-6.62,2.3-11.14,5.98-11.49,8.78-23.99,13.85-36.13,13.91-12.13.16-24.88-5.1-35.17-14.05-5.07-4.41-10.14-9.4-17.65-5.15Z"/></svg></div>
+      <div class="body"><h4>Le pattern AccessBoost</h4><p style="margin-bottom:0"><span class="mono">access_boostable: true</span> permet à AccessBoost de contourner un grant pour des <strong>documents partagés spécifiques</strong> — courant pour les dashboards destinés aux dirigeants ou aux clients, lorsque vous voulez partager le résultat sans accorder un accès plus large au model. Notez qu'AccessBoost ne contourne jamais les <span class="mono">access_filters</span>, et n'affecte que les dashboards, pas les queries de workbook.</p></div>
+    </div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/modeling/models/access-grants" target="_blank" rel="noopener">Access grants</a>
+      <a href="https://docs.omni.co/modeling/topics/parameters/required-access-grants" target="_blank" rel="noopener">Sur les topics</a>
+      <a href="https://docs.omni.co/modeling/dimensions/parameters/required-access-grants" target="_blank" rel="noopener">Sur les dimensions</a>
+      <a href="https://docs.omni.co/modeling/measures/parameters/required-access-grants" target="_blank" rel="noopener">Sur les measures</a>
+      <a href="https://docs.omni.co/share/index" target="_blank" rel="noopener">AccessBoost</a>
+    </div>
+  </div>
+</div>
+</div><!-- /L2 -->
+
+<!-- ================= LAYER 3 · ADVANCED ================= -->
+<div class="L3">
+<div class="layerhead">
+  <span class="lnum">Niveau 3</span>
+  <h2>Architecture avancée — patterns complexes / entreprise</h2>
+  <span class="sub">Pour les déploiements multi-tenant, embed ou à grande échelle</span>
+</div>
+
+<div class="diagram">
+  <div class="dtitle">Choisir entre les trois — où réside l'isolation ?</div>
+  <table class="omni">
+    <tr><th>Mécanisme</th><th>Où réside l'isolation</th><th>Complexité du model</th><th>Idéal pour</th></tr>
+    <tr><td><strong>Dynamic Connections</strong></td><td>Base de données / warehouse</td><td>Faible — un seul model</td><td>Faire respecter le RBAC warehouse, compute séparé, audit logging</td></tr>
+    <tr><td><strong>Dynamic Schemas</strong></td><td>Schema de la base de données</td><td>Faible — un seul model</td><td>Isolation physique schema-par-tenant dans une seule connection</td></tr>
+    <tr><td><strong>Shared Model Extensions</strong></td><td>Couche model d'Omni</td><td>Plus élevée — parent + N extensions</td><td>Personnalisation du model par tenant, embed white-label</td></tr>
+  </table>
+</div>
+
+<!-- 9. Dynamic Connections -->
+<div class="acc" id="s9" data-spy>
+  <div class="acc-head"><span class="snum">9</span><span class="stitle">Dynamic Connections — application du RBAC de base de données</span><span class="stag">Avancé</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Créez <strong>plusieurs connections vers la même base de données</strong>, chacune authentifiée avec un service account différent portant ses propres roles au niveau warehouse et ses row policies. Un user attribute route chaque user vers la bonne connection au moment de la query. Les queries s'exécutent sous <strong>les credentials de cette connection</strong>, si bien que les audit logs de la base reflètent le role réel et que les policies natives du warehouse (row access policies Snowflake, column-level security BigQuery, etc.) s'appliquent automatiquement. <strong>Toutes les connections doivent utiliser des schemas identiques.</strong></p>
+    <div class="diagram">
+      <div class="dtitle">L'attribute route le user vers une connection dotée de credentials</div>
+      <div class="flowrow" style="align-items:stretch;">
+        <div class="node" style="flex:1; border-color:var(--blue)"><div class="nh">User attribute</div><div class="nd"><span class="mono">env = "east"</span></div></div>
+        <div class="arrow">→</div>
+        <div style="flex:2; display:flex; flex-direction:column; gap:8px;">
+          <div class="node" style="border-color:var(--l4)"><div class="nh">Connection · service_account_east</div><div class="nd">warehouse role EAST_ANALYST + ses row policies · warehouse WH_EAST</div></div>
+          <div class="node" style="opacity:.6"><div class="nh">Connection · service_account_west</div><div class="nd">role WEST_ANALYST · warehouse WH_WEST</div></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node" style="flex:1.1; border-color:var(--deep); background:var(--lightgray)"><div class="nh">Warehouse</div><div class="nd">applique le RBAC + consigne le role réel dans son audit trail</div></div>
+      </div>
+    </div>
+    <div class="whenbox"><span class="wh">À utiliser quand</span><br>Vous avez besoin d'audit trails au niveau warehouse, vous disposez déjà d'un RBAC de base de données qu'Omni doit respecter, ou vous voulez attribuer un compute différent (ex. virtual warehouses Snowflake) à différents niveaux de users. Pour une attribution <em>par user individuel</em> plutôt que par segment, tournez-vous plutôt vers l'OAuth base de données (niveau 4).</div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/connect-data/dynamic-environments" target="_blank" rel="noopener">Dynamic environments</a>
+      <a href="https://docs.omni.co/connect-data/user-selected-environments" target="_blank" rel="noopener">User-selected environments</a>
+      <a href="https://docs.omni.co/guides/connections/enforce-database-rbac" target="_blank" rel="noopener">Enforce database RBAC</a>
+      <a href="https://docs.omni.co/guides/api/connection-environments" target="_blank" rel="noopener">API Connection environments</a>
+    </div>
+  </div>
+</div>
+
+<!-- 10. Dynamic Schemas -->
+<div class="acc" id="s10" data-spy>
+  <div class="acc-head"><span class="snum">10</span><span class="stitle">Dynamic Schemas — isolation schema-par-tenant</span><span class="stag">Avancé</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Un bloc <span class="mono">dynamic_schemas</span> au niveau model crée une <strong>copie virtuelle</strong> d'un schema canonique, scopée par un user attribute. Au moment de la query, Omni résout les références de tables vers le schema correspondant à l'attribute — ainsi <span class="mono">customer_id = "acme"</span> interroge <span class="mono">acme.orders</span> au lieu de <span class="mono">canonical.orders</span>. Une seule connection physique, un seul model ; l'isolation se produit purement au niveau de la référence de schema.</p>
+    <div class="diagram">
+      <div class="dtitle">Même model, résolu vers un schema différent par user</div>
+      <div class="flowrow" style="align-items:stretch;">
+        <div class="node" style="flex:1; border-color:var(--blue)"><div class="nh">Attribute</div><div class="nd"><span class="mono">customer_id = "acme"</span></div></div>
+        <div class="arrow">→</div>
+        <div class="node" style="flex:1.2; border-color:var(--l4)"><div class="nh">dynamic_schemas</div><div class="nd">copie <span class="mono">canonical</span>, scope par attribute</div></div>
+        <div class="arrow">→</div>
+        <div style="flex:1.2; display:flex; flex-direction:column; gap:6px;">
+          <div class="node" style="border-color:var(--deep); background:var(--black); color:var(--warm)"><div class="nh" style="color:var(--warm)">acme.orders</div><div class="nd" style="color:var(--lightgreen)">← ce user</div></div>
+          <div class="node" style="opacity:.55"><div class="nh">globex.orders</div><div class="nd">un autre tenant</div></div>
+        </div>
+      </div>
+      <p class="small" style="margin-bottom:0">Les views d'un dynamic schema se référencent sous la forme <span class="mono">dynamic_schema_name__view_name</span>.</p>
+    </div>
+    <div class="yamlwrap">
+      <button class="yamltoggle"><span class="yc">+</span><span class="yl">Afficher le YAML</span></button>
+<pre class="yaml"><span class="c"># model file</span>
+<span class="k">dynamic_schemas</span>:
+  <span class="k">tenant</span>:
+    <span class="k">from_schema</span>: <span class="s">canonical</span>        <span class="c"># schema à copier</span>
+    <span class="k">user_attribute</span>: <span class="s">customer_id</span>  <span class="c"># scope les refs de tables au moment de la query</span>
+
+<span class="c"># références de views :  tenant__orders , tenant__customers</span></pre>
+    </div>
+    <div class="whenbox"><span class="wh">À utiliser quand</span><br>Vous avez des schemas physiquement distincts mais structurellement identiques par tenant (courant en embedded analytics), vous voulez une seule connection et un seul model, et vous n'avez pas besoin de credentials warehouse ou de compute différents par tenant. Plus léger que les dynamic connections, bien plus simple que les shared extensions lorsqu'aucune personnalisation du model n'est requise.</div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/modeling/models/dynamic-schemas" target="_blank" rel="noopener">Dynamic schemas</a>
+      <a href="https://docs.omni.co/administration/users/attributes" target="_blank" rel="noopener">User attributes</a>
+    </div>
+  </div>
+</div>
+
+<!-- 11. Shared Model Extensions -->
+<div class="acc" id="s11" data-spy>
+  <div class="acc-head"><span class="snum">11</span><span class="stitle">Shared Model Extensions — personnalisation du model par tenant</span><span class="stag">Le plus complexe</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Un <strong>parent model</strong> définit la logique partagée (joins, topics, metrics). Les <strong>extension models</strong> héritent de tout et peuvent ajouter ou surcharger des éléments pour un tenant spécifique. <span class="mono">dynamic_shared_extensions</span> dans le parent associe un user attribute à une extension précise — par mapping explicite ou par pattern de nommage programmatique. La connection parente est réglée sur <strong>No Access</strong>, si bien que les users n'atteignent jamais que leur propre extension ; les changements apportés au parent se propagent automatiquement en aval.</p>
+    <div class="diagram">
+      <div class="dtitle">Parent → extension routée par tenant</div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <div class="node" style="width:min(520px,100%); text-align:center; border-color:var(--deep); background:var(--deep); color:var(--warm)"><div class="nh" style="color:var(--warm)">Parent model <span class="pill" style="border-color:var(--lightpink); color:var(--lightpink); margin-left:6px">Connection : No Access</span></div><div class="nd" style="color:var(--lightpink)">joins · topics · metrics partagés</div></div>
+        <div class="arrow" style="transform:rotate(90deg)">→</div>
+        <div class="node" style="width:min(420px,100%); text-align:center; border-color:var(--l3)"><div class="nh">dynamic_shared_extensions</div><div class="nd">route selon un user attribute</div></div>
+        <div class="arrow" style="transform:rotate(90deg)">→</div>
+        <div class="flowrow" style="justify-content:center; width:100%;">
+          <div class="node" style="width:170px; text-align:center; background:var(--lightgray)"><div class="nh">blobs_r_us</div><div class="nd">fields, noms personnalisés</div></div>
+          <div class="node" style="width:170px; text-align:center; background:var(--lightgray)"><div class="nh">mega_blobs</div><div class="nd">metrics du tenant</div></div>
+          <div class="node" style="width:170px; text-align:center; background:var(--lightgray)"><div class="nh">… _model</div><div class="nd">N extensions</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="yamlwrap">
+      <button class="yamltoggle"><span class="yc">+</span><span class="yl">Afficher le YAML</span></button>
+<pre class="yaml"><span class="c"># parent model — mapping EXPLICITE</span>
+<span class="k">dynamic_shared_extensions</span>:
+  - <span class="k">user_attribute</span>: <span class="s">customer_id</span>
+    <span class="k">mappings</span>:
+      <span class="k">blobs_r_us</span>:
+        <span class="k">values_for_model</span>: [<span class="s">blobs_r_us</span>]
+      <span class="k">mega_blobs</span>:
+        <span class="k">values_for_model</span>: [<span class="s">mega_blobs</span>]
+
+<span class="c"># — ou — pattern PROGRAMMATIQUE (utilisez mappings OU map_pattern, pas les deux)</span>
+<span class="k">dynamic_shared_extensions</span>:
+  - <span class="k">map_pattern</span>: <span class="s">"{{omni_attributes.customer_name}}_model"</span>
+  <span class="c"># un user avec customer_name: acme  →  acme_model appliqué automatiquement</span></pre>
+    </div>
+
+    <hr class="sep">
+    <div class="dtitle" style="color:var(--deep); font-size:.74rem;">Champs topic-scoped — personnaliser sans écrire dans les shared view files</div>
+    <p style="font-size:.94rem; max-width:78ch;">Un besoin récurrent dans les extensions (et ailleurs) : ajouter une measure ou renommer une dimension pour <strong>un seul contexte</strong> sans éditer le shared view file que chaque model lit. Le paramètre de topic <span class="mono">views:</span> vous permet d'<span class="mono">extends</span> une base view et d'y superposer des <span class="mono">dimensions</span> et <span class="mono">measures</span> propres au topic. Ils n'existent qu'à l'intérieur de ce topic — la shared view reste intacte — ce qui est exactement ce que vous voulez pour des metrics spécifiques à un tenant ou ponctuelles.</p>
+    <div class="grid2">
+      <div class="node" style="border-color:var(--green)"><div class="nh">✓ Bon usage</div><div class="nd">Metric spécifique à un tenant, un field renommé pour un seul public, une variante lifecycle d'une fact table, un calcul que vous ne voulez pas voir polluer la canonical view.</div></div>
+      <div class="node" style="border-color:var(--midgray)"><div class="nh">Préférez la shared view quand…</div><div class="nd">Le field est véritablement réutilisable à travers les topics/models — définissez-le une fois dans la view pour que tout le monde en profite.</div></div>
+    </div>
+    <div class="yamlwrap">
+      <button class="yamltoggle"><span class="yc">+</span><span class="yl">Afficher le YAML</span></button>
+<pre class="yaml"><span class="c"># topic file — ajouter des fields scopés à CE topic uniquement</span>
+<span class="k">views</span>:
+  <span class="k">opp_line_item_current_facts</span>:
+    <span class="k">extends</span>: [ <span class="s">opp_line_item_daily_facts</span> ]   <span class="c"># hérite de la base view</span>
+    <span class="k">dimensions</span>:
+      <span class="k">arr_sum</span>:
+        <span class="k">label</span>: <span class="s">Current ARR</span>                   <span class="c"># relabel spécifique au topic</span>
+    <span class="k">measures</span>:
+      <span class="k">arr_sum_sum</span>:                            <span class="c"># NOUVELLE measure, existe uniquement dans ce topic</span>
+        <span class="k">sql</span>: <span class="s">${opp_line_item_current_facts.arr_sum}</span>
+        <span class="k">aggregate_type</span>: <span class="s">sum</span>
+        <span class="k">label</span>: <span class="s">Current ARR Sum</span>
+        <span class="c"># ajoutez required_access_grants ici pour la verrouiller — sans éditer la shared view</span></pre>
+    </div>
+
+    <div class="whenbox"><span class="wh">Utilisez les shared extensions quand</span><br>Différents tenants ont besoin d'un <strong>comportement de model véritablement différent</strong> — fields personnalisés, visibilité de topic différente, metrics calculées spécifiques au tenant, noms de topics white-label. L'option la plus puissante et la plus complexe opérationnellement (vous gérez N extensions). Si le schema est identique et qu'aucune personnalisation du model n'est requise, les dynamic schemas ou les access filters sont plus simples.</div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/modeling/develop/shared-extensions/index" target="_blank" rel="noopener">Vue d'ensemble des shared extensions</a>
+      <a href="https://docs.omni.co/modeling/models/dynamic-shared-extensions" target="_blank" rel="noopener">Dynamic shared extensions</a>
+      <a href="https://docs.omni.co/modeling/models/extends" target="_blank" rel="noopener">extends</a>
+      <a href="https://docs.omni.co/modeling/topics/parameters/views" target="_blank" rel="noopener">Paramètre topic views</a>
+      <a href="https://docs.omni.co/modeling/develop/shared-extensions/extension-branches" target="_blank" rel="noopener">Extension branches</a>
+      <a href="https://docs.omni.co/guides/modeling/scaled-deployments-shared-model-extensions" target="_blank" rel="noopener">Guide des déploiements à grande échelle</a>
+    </div>
+  </div>
+</div>
+</div><!-- /L3 -->
+
+<!-- ================= LAYER 4 · INFRASTRUCTURE ================= -->
+<div class="L4">
+<div class="layerhead">
+  <span class="lnum">Niveau 4</span>
+  <h2>Infrastructure — configurée une fois, alimente tout</h2>
+  <span class="sub">Identité, provisioning et authentification au niveau base de données</span>
+</div>
+
+<!-- 12. SSO + SCIM + OAuth -->
+<div class="acc" id="s12" data-spy>
+  <div class="acc-head"><span class="snum">12</span><span class="stitle">SSO · SCIM · OAuth base de données</span><span class="stag">Infrastructure</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="acc-body">
+    <p class="lead">Connectez Omni à votre identity provider (Okta, Entra, …) pour que les users soient <strong>provisionnés, mis à jour et désactivés automatiquement</strong>. SCIM pousse les <strong>groups</strong> aussi bien que les users — s'associant proprement aux permissions basées sur les groups du niveau&nbsp;1 — et peut <strong>synchroniser les user attributes</strong>, la façon la plus propre de maintenir la sécurité dynamique à jour à grande échelle.</p>
+    <div class="diagram">
+      <div class="dtitle">L'IdP est la source de vérité — il alimente toute la stack</div>
+      <div class="flowrow" style="align-items:stretch;">
+        <div class="node" style="flex:1; border-color:var(--l5)"><div class="nh">Identity Provider</div><div class="nd">Okta / Entra — users, groups, valeurs d'attributes</div></div>
+        <div class="arrow">→</div>
+        <div style="flex:1.2; display:flex; flex-direction:column; gap:6px;">
+          <div class="node"><div class="nh">SAML SSO</div><div class="nd">authentification</div></div>
+          <div class="node"><div class="nh">SCIM</div><div class="nd">provisioning : users + groups</div></div>
+          <div class="node"><div class="nh">Attribute sync</div><div class="nd">valeurs d'attributes poussées</div></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node" style="flex:1.1; border-color:var(--deep); background:var(--lightgray)"><div class="nh">Omni</div><div class="nd">les groups pilotent roles &amp; content ; les attributes alimentent access filters &amp; grants — <strong>aucune mise à jour manuelle</strong></div></div>
+      </div>
+    </div>
+    <div class="callout tip">
+      <div class="ci"><svg viewBox="0 0 728.69 726.57"><path fill="#FFB331" d="M343.67,36.9c-81.53,0-153.72,24.73-210.64,67.32-57.76,61.26-91.67,145.3-91.67,240.61,0,196.29,143.81,344.84,343.67,344.84,81.53,0,153.73-24.73,210.64-67.32,57.76-61.26,91.67-145.3,91.67-240.61,0-197.35-143.81-344.84-343.67-344.84Z"/><path fill="#4D122C" d="M379.25,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#4D122C" d="M607.53,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#4D122C" d="M409.1,342.07c-7.52,4.25-8.34,12.83,2.88,24.33,11.23,11.5,29.14,23.16,50.19,22.78,21.07-.08,39.86-11.46,51.66-25.65,1.36-1.6,6.37-6.65,6.04-12.46-.19-2.72-2.34-9.88-10.68-9.69-4.37.06-6.62,2.3-11.14,5.98-11.49,8.78-23.99,13.85-36.13,13.91-12.13.16-24.88-5.1-35.17-14.05-5.07-4.41-10.14-9.4-17.65-5.15Z"/></svg></div>
+      <div class="body"><h4>OAuth base de données — attribution des queries par user</h4><p>Au-delà de l'authentification <em>vers Omni</em>, vous pouvez authentifier <em>vers le warehouse par user</em>. Avec l'OAuth base de données, les queries de chaque personne s'exécutent sous son propre database role et ses permissions — la version au niveau identité des dynamic connections (section 9), sans maintenir de connections distinctes par segment. Snowflake en propose trois variantes :</p>
+      <p style="margin-bottom:0"><a href="https://docs.omni.co/connect-data/oauth/snowflake/native" target="_blank" rel="noopener">Snowflake Native OAuth →</a> · <a href="https://docs.omni.co/connect-data/oauth/snowflake/external-entra" target="_blank" rel="noopener">External OAuth avec Entra →</a> · <a href="https://docs.omni.co/connect-data/oauth/snowflake/external-okta" target="_blank" rel="noopener">External OAuth avec Okta →</a></p></div>
+    </div>
+    <div class="doclinks"><span class="dlh">Docs</span>
+      <a href="https://docs.omni.co/administration/authentication/okta/saml" target="_blank" rel="noopener">Okta SAML</a>
+      <a href="https://docs.omni.co/administration/authentication/okta/scim" target="_blank" rel="noopener">Okta SCIM</a>
+      <a href="https://docs.omni.co/administration/authentication/okta/user-attributes" target="_blank" rel="noopener">Okta attribute sync</a>
+      <a href="https://docs.omni.co/administration/authentication/entra/user-attributes" target="_blank" rel="noopener">Entra attributes</a>
+      <a href="https://docs.omni.co/administration/authentication/index" target="_blank" rel="noopener">Vue d'ensemble de l'authentification</a>
+    </div>
+  </div>
+</div>
+</div><!-- /L4 -->
+
+<!-- ================= CROSS-CUTTING ================= -->
+<div class="layerhead">
+  <span class="lnum" style="background:var(--deep)">Transversal</span>
+  <h2>Ce qui touche tous les niveaux</h2>
+</div>
+
+<div class="callout tip" id="c-testing" data-spy style="scroll-margin-top:76px;">
+  <div class="ci"><svg viewBox="0 0 728.69 726.57"><path fill="#FFB331" d="M343.67,36.9c-81.53,0-153.72,24.73-210.64,67.32-57.76,61.26-91.67,145.3-91.67,240.61,0,196.29,143.81,344.84,343.67,344.84,81.53,0,153.73-24.73,210.64-67.32,57.76-61.26,91.67-145.3,91.67-240.61,0-197.35-143.81-344.84-343.67-344.84Z"/><path fill="#4D122C" d="M379.25,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#4D122C" d="M607.53,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#4D122C" d="M409.1,342.07c-7.52,4.25-8.34,12.83,2.88,24.33,11.23,11.5,29.14,23.16,50.19,22.78,21.07-.08,39.86-11.46,51.66-25.65,1.36-1.6,6.37-6.65,6.04-12.46-.19-2.72-2.34-9.88-10.68-9.69-4.37.06-6.62,2.3-11.14,5.98-11.49,8.78-23.99,13.85-36.13,13.91-12.13.16-24.88-5.1-35.17-14.05-5.07-4.41-10.14-9.4-17.65-5.15Z"/></svg></div>
+  <div class="body"><h4>Testez avant de déployer — impersonation</h4><p style="margin-bottom:0">L'<strong>impersonation de user</strong> permet aux Org Admins de simuler intégralement la session d'un autre user afin de vérifier que roles, access filters et grants se comportent comme prévu <em>avant</em> que de vrais users ne les rencontrent. Le moyen le plus rapide de repérer un attribute mal réglé ou un grant trop large. <a href="https://docs.omni.co/administration/users/impersonate" target="_blank" rel="noopener">Impersonate users →</a></p></div>
+</div>
+
+<div class="callout embed" id="c-embed" data-spy style="scroll-margin-top:76px;">
+  <div class="ci"><svg viewBox="0 0 728.69 726.57"><path fill="#0F9BFF" d="M343.67,36.9c-81.53,0-153.72,24.73-210.64,67.32-57.76,61.26-91.67,145.3-91.67,240.61,0,196.29,143.81,344.84,343.67,344.84,81.53,0,153.73-24.73,210.64-67.32,57.76-61.26,91.67-145.3,91.67-240.61,0-197.35-143.81-344.84-343.67-344.84Z"/><path fill="#fff" d="M379.25,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#fff" d="M607.53,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#fff" d="M409.1,342.07c-7.52,4.25-8.34,12.83,2.88,24.33,11.23,11.5,29.14,23.16,50.19,22.78,21.07-.08,39.86-11.46,51.66-25.65,1.36-1.6,6.37-6.65,6.04-12.46-.19-2.72-2.34-9.88-10.68-9.69-4.37.06-6.62,2.3-11.14,5.98-11.49,8.78-23.99,13.85-36.13,13.91-12.13.16-24.88-5.1-35.17-14.05-5.07-4.41-10.14-9.4-17.65-5.15Z"/></svg></div>
+  <div class="body"><h4>Embed — toute la stack en un seul appel côté serveur</h4><p style="margin-bottom:0">L'embedding mérite son propre traitement. Une <strong>URL HMAC signée</strong> injecte les user attributes à la création de la session et définit un <strong>connection role par défaut</strong> propre à l'embed — combinant connection roles, attributes, access filters, grants et (optionnellement) dynamic schemas ou extensions en un seul appel côté serveur, sans qu'aucun compte user Omni ne soit requis. <a href="https://docs.omni.co/embed/best-practices" target="_blank" rel="noopener">Embed best practices →</a> · <a href="https://docs.omni.co/embed/setup/standard-sso" target="_blank" rel="noopener">Configuration de l'embed →</a></p></div>
+</div>
+
+<div class="callout tissue" id="c-tissue" data-spy style="scroll-margin-top:76px;">
+  <div class="ci"><svg viewBox="0 0 728.69 726.57"><path fill="#FFA6DD" d="M728.69,344.84C728.69,147.48,584.88,0,385.02,0c-102.82,0-190.79,39.32-252,104.22,56.92-42.6,129.11-67.32,210.64-67.32,199.86,0,343.67,147.48,343.67,344.84,0,95.31-33.91,179.36-91.67,240.61,82.61-61.82,133.03-161.3,133.03-277.51Z"/><path fill="#D900D6" d="M41.35,344.84c0-95.31,33.91-179.36,91.67-240.61C50.42,166.05,0,265.52,0,381.73c0,196.29,143.81,344.84,343.67,344.84,102.82,0,190.8-39.32,252-104.22-56.92,42.6-129.11,67.32-210.64,67.32-199.86,0-343.67-148.54-343.67-344.84Z"/><path fill="#FF5FA2" d="M343.67,36.9c-81.53,0-153.72,24.73-210.64,67.32-57.76,61.26-91.67,145.3-91.67,240.61,0,196.29,143.81,344.84,343.67,344.84,81.53,0,153.73-24.73,210.64-67.32,57.76-61.26,91.67-145.3,91.67-240.61,0-197.35-143.81-344.84-343.67-344.84Z"/><path fill="#4D122C" d="M379.25,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#4D122C" d="M607.53,319.29c0,17.46-15.4,30.85-35.08,30.54-16.63-.26-28.92-12.54-28.44-28.38.51-16.63,16.54-30.57,35.61-31.01,15.71-.35,27.9,12.25,27.9,28.85Z"/><path fill="#4D122C" d="M409.1,342.07c-7.52,4.25-8.34,12.83,2.88,24.33,11.23,11.5,29.14,23.16,50.19,22.78,21.07-.08,39.86-11.46,51.66-25.65,1.36-1.6,6.37-6.65,6.04-12.46-.19-2.72-2.34-9.88-10.68-9.69-4.37.06-6.62,2.3-11.14,5.98-11.49,8.78-23.99,13.85-36.13,13.91-12.13.16-24.88-5.1-35.17-14.05-5.07-4.41-10.14-9.4-17.65-5.15Z"/></svg></div>
+  <div class="body"><h4>Le fil conducteur</h4><p><strong>Les user attributes sont l'unique fil qui traverse les niveaux 2 et 3.</strong> Ils arrivent depuis l'IdP, la synchro SCIM ou l'URL d'embed — et au moment de la query, ils résolvent simultanément les clauses WHERE des access filters, les contrôles de visibilité des access grants, le routage de connection, le routage de schema et le routage d'extension de model.</p><p style="margin-bottom:0">Réglez correctement les attributes — sourcés automatiquement dès que possible — et chaque contrôle dynamique ci-dessus reste correct de lui-même.</p></div>
+</div>
+
+</main>
+</div>
+
+<footer class="foot">
+  <span class="logo"><svg><use href="#omnilogo"/></svg></span>
+  Formation interne &amp; support à laisser aux prospects. Concepts et configuration vérifiés d'après docs.omni.co. Les diagrammes sont conceptuels ; le YAML reflète la syntaxe documentée. &nbsp;·&nbsp; Structuré selon qui contrôle chaque mécanisme : admins → modelers → avancé.
+</footer>
+
+<script>
+document.querySelectorAll('.acc-head').forEach(function(h){
+  h.addEventListener('click',function(){ h.parentElement.classList.toggle('open'); });
+});
+document.querySelectorAll('.yamltoggle').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.nextElementSibling; var open=t.classList.toggle('open');
+    b.querySelector('.yc').textContent=open?'−':'+';
+    b.querySelector('.yl').textContent=open?'Masquer le YAML':'Afficher le YAML';
+  });
+});
+document.querySelectorAll('.matoggle').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.nextElementSibling; var open=t.classList.toggle('open');
+    b.querySelector('.yc').textContent=open?'−':'+';
+    var lbl=b.querySelector('.yl'); lbl.textContent=open?lbl.dataset.hide:lbl.dataset.show;
+  });
+});
+document.getElementById('expandAll').addEventListener('click',function(){
+  document.querySelectorAll('.acc').forEach(function(a){a.classList.add('open');});
+});
+document.getElementById('collapseAll').addEventListener('click',function(){
+  document.querySelectorAll('.acc').forEach(function(a){a.classList.remove('open');});
+});
+function openTarget(id){ var el=document.getElementById(id); if(el && el.classList.contains('acc')){ el.classList.add('open'); } }
+document.querySelectorAll('nav.side a.navlink').forEach(function(a){
+  a.addEventListener('click',function(){ setTimeout(function(){openTarget(a.dataset.target);},10); });
+});
+if(location.hash){ openTarget(location.hash.slice(1)); }
+var links=document.querySelectorAll('nav.side a.navlink');
+var map={}; links.forEach(function(l){map[l.dataset.target]=l;});
+var spy=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ links.forEach(function(l){l.classList.remove('active');}); var id=e.target.id; if(map[id]) map[id].classList.add('active'); }
+  });
+},{rootMargin:'-40% 0px -55% 0px', threshold:0});
+document.querySelectorAll('[data-spy]').forEach(function(s){spy.observe(s);});
+</script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni Version Control & Git — Visual Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF5789; --pink-cta:#FF4994; --navy:#272D6D; --blue:#00A1FF;
+    --purple:#4D59E2; --yellow:#E8BF43;
+    --ink:#070808; --ink2:#3F4755; --muted:#6F7780;
+    --white:#fff; --bg:#FAFAFA; --surface:#F5F7F9; --pinktint:#FFF0F4;
+    --success:#178250; --warning:#FFBE15; --error:#E43030;
+    --line:rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--ink2);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Mulish',sans-serif;color:var(--ink);margin:0;}
+  p{margin:0 0 1em;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);padding:1px 6px;border-radius:6px;font-size:0.88em;color:var(--navy);}
+  a{color:var(--pink-cta);}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  section{padding:64px 0;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'Inter';font-weight:600;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--pink);margin-bottom:10px;}
+
+  /* ---------- Header ---------- */
+  header.hero{background:var(--pink);color:#fff;padding:72px 0 64px;}
+  .logo{font-family:'Mulish';font-weight:800;font-size:1.5rem;color:#fff;display:inline-block;position:relative;letter-spacing:-0.02em;}
+  .logo::after{content:"";display:block;height:4px;width:100%;background:#fff;border-radius:2px;margin-top:2px;}
+  header.hero h1{color:#fff;font-size:2.9rem;font-weight:800;line-height:1.1;margin:34px 0 14px;letter-spacing:-0.02em;}
+  header.hero p{color:#fff;font-size:1.18rem;max-width:760px;opacity:0.96;margin-bottom:0;}
+  .hero-pill{display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);color:#fff;font-weight:600;font-size:0.8rem;padding:6px 14px;border-radius:999px;margin-top:26px;}
+
+  /* ---------- TOC ---------- */
+  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .toc a{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);color:#fff;text-decoration:none;font-size:0.82rem;font-weight:500;padding:7px 13px;border-radius:999px;transition:background .15s;}
+  .toc a:hover{background:rgba(255,255,255,0.3);}
+
+  h2.section-title{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.01em;}
+  .lead{font-size:1.1rem;color:var(--ink2);max-width:780px;margin-bottom:28px;}
+
+  /* ---------- Cards ---------- */
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;}
+  .grid{display:grid;gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr;}}
+  .card h3{font-size:1.15rem;margin-bottom:6px;}
+  .card .ic{font-size:1.4rem;}
+  .top-accent{border-top:4px solid var(--pink);}
+
+  /* callout */
+  .callout{background:var(--pinktint);border-left:6px solid var(--pink);border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0;}
+  .callout strong{color:var(--ink);}
+  .callout.navy{background:#eef0fb;border-left-color:var(--purple);}
+  .callout.warn{background:#FFF7E6;border-left-color:var(--warning);}
+
+  /* ---------- Layer stack ---------- */
+  .stack{display:flex;flex-direction:column-reverse;gap:0;max-width:640px;margin:8px auto 0;}
+  .layer{padding:18px 22px;color:#fff;position:relative;border:2px solid #fff;}
+  .layer:first-child{border-radius:0 0 14px 14px;}
+  .layer:last-child{border-radius:14px 14px 0 0;}
+  .layer .lname{font-family:'Mulish';font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px;}
+  .layer .ldesc{font-size:0.9rem;opacity:0.95;margin-top:3px;}
+  .layer .tag{position:absolute;right:18px;top:18px;font-size:0.7rem;font-weight:600;background:rgba(255,255,255,0.22);padding:3px 9px;border-radius:999px;}
+  .L-workbook{background:var(--blue);}
+  .L-branch{background:var(--pink);}
+  .L-shared{background:var(--purple);}
+  .L-schema{background:var(--navy);}
+  .winbadge{display:inline-block;font-size:0.66rem;font-weight:700;background:#fff;color:var(--ink);padding:2px 8px;border-radius:999px;margin-left:6px;}
+  .stack-axis{text-align:center;font-size:0.8rem;color:var(--muted);font-weight:600;margin:10px 0;}
+
+  /* ---------- Flow ---------- */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin-top:10px;}
+  @media(max-width:820px){.flow{grid-template-columns:1fr;}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;position:relative;text-align:center;}
+  .step .num{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-family:'Mulish';font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:0.95rem;}
+  .step h4{font-size:0.98rem;margin-bottom:5px;}
+  .step p{font-size:0.82rem;color:var(--muted);margin:0;}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:1.6rem;font-weight:700;}
+  .flowrow{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;}
+  .flowrow .step{flex:1;min-width:170px;}
+
+  /* ---------- IDE demystifier ---------- */
+  .ide{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(39,45,109,0.06);}
+  .ide-bar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .ide-bar .dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.4);}
+  .toggle{display:flex;gap:6px;background:rgba(255,255,255,0.12);padding:4px;border-radius:10px;margin-left:auto;}
+  .toggle button{font-family:'Inter';font-weight:600;font-size:0.8rem;color:#fff;background:transparent;border:0;padding:6px 14px;border-radius:7px;cursor:pointer;transition:.15s;}
+  .toggle button.active{background:var(--pink);}
+  .mode-select{display:flex;gap:8px;padding:18px 20px 6px;flex-wrap:wrap;}
+  .mode-select button{font-family:'Inter';font-weight:600;font-size:0.82rem;border:1px solid var(--line);background:var(--surface);color:var(--ink2);padding:8px 16px;border-radius:8px;cursor:pointer;transition:.15s;}
+  .mode-select button.active{background:var(--pink);color:#fff;border-color:var(--pink);}
+  .mode-label{font-size:0.78rem;color:var(--muted);padding:0 20px;font-weight:600;}
+  .ide-body{padding:14px 20px 24px;}
+  .formula{font-size:0.95rem;color:var(--ink2);margin-bottom:16px;}
+  .formula b{color:var(--ink);}
+  .chip{display:inline-block;font-family:'Mulish';font-weight:700;font-size:0.8rem;padding:5px 12px;border-radius:8px;color:#fff;margin:0 2px;}
+  .c-wb{background:var(--blue);} .c-br{background:var(--pink);} .c-sh{background:var(--purple);} .c-sc{background:var(--navy);}
+  .c-off{background:#cfd4dd;color:#fff;}
+  .op{color:var(--muted);font-weight:700;margin:0 4px;}
+  .explain{background:var(--surface);border-radius:10px;padding:14px 18px;font-size:0.92rem;color:var(--ink2);}
+  .explain b{color:var(--ink);}
+
+  /* ---------- table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  th{background:var(--pink);color:#fff;text-align:left;padding:12px 16px;font-family:'Mulish';font-weight:700;font-size:0.85rem;}
+  td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:var(--surface);}
+  td code{background:#eef0fb;}
+
+  /* ---------- best practices / steps list ---------- */
+  .bp{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);}
+  .bp:last-child{border-bottom:0;}
+  .bp .k{flex:0 0 34px;height:34px;border-radius:9px;background:var(--pinktint);color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+  .bp .t b{color:var(--ink);font-family:'Mulish';}
+  .revert{counter-reset:r;}
+  .revert .bp .k{background:#eef0fb;color:var(--purple);font-family:'Mulish';font-weight:700;}
+
+  /* gotchas */
+  .gotchas{background:#fff;border:1px solid var(--line);border-radius:12px;border-top:4px solid var(--error);}
+  .got{display:flex;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);}
+  .got:last-child{border-bottom:0;}
+  .got .warnic{flex:0 0 28px;font-size:1.3rem;}
+  .got b{color:var(--ink);font-family:'Mulish';}
+
+  footer{padding:40px 0 60px;color:var(--muted);font-size:0.85rem;}
+  .src{font-size:0.82rem;color:var(--muted);}
+  .src a{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="logo">omni</span>
+    <h1>Version Control &amp; Git, Demystified</h1>
+    <p>How Omni's internal version control works, which model layer actually "wins," how it syncs to git, and how to roll back when something goes sideways.</p>
+    <div class="hero-pill">Omni's version control ≠ git — it has its own layering rules</div>
+    <nav class="toc">
+      <a href="#bigidea">The big idea</a>
+      <a href="#layers">The layers</a>
+      <a href="#wins">Which layer wins</a>
+      <a href="#ide">IDE dropdowns</a>
+      <a href="#git">Git integration</a>
+      <a href="#flow">The flow</a>
+      <a href="#best">Best practices</a>
+      <a href="#revert">How to revert</a>
+      <a href="#gotchas">Gotchas &amp; limits</a>
+    </nav>
+  </div>
+</header>
+
+<!-- BIG IDEA -->
+<section id="bigidea">
+  <div class="wrap">
+    <div class="eyebrow">Start here</div>
+    <h2 class="section-title">Omni has its <em>own</em> version control</h2>
+    <p class="lead">Omni ships with an internal version control system that exists whether or not you ever connect git. Under the hood, <b>a branch is just another model layer</b> (an "extension") that sits between the Shared model and your Workbook — it can be flipped on and off, and eventually merged down into Shared.</p>
+    <div class="grid g3">
+      <div class="card top-accent">
+        <div class="ic">🧩</div>
+        <h3>A branch = a layer</h3>
+        <p>"Branch mode" inserts an extra extension layer on top of the Shared model. Turning branch mode on/off literally adds or removes a layer in the stack.</p>
+      </div>
+      <div class="card top-accent">
+        <div class="ic">⚖️</div>
+        <h3>Highest layer wins</h3>
+        <p>Conflicts aren't resolved like git. Omni <b>layers</b> models: the highest layer's value overrides the ones beneath it. A branch change sits on top of Shared, which sits on top of Schema.</p>
+      </div>
+      <div class="card top-accent">
+        <div class="ic">🔒</div>
+        <h3>Git adds enterprise governance</h3>
+        <p>Connecting git layers in PR-based review, approvals, and a full audit trail in your own repo — so model changes follow the same controls as your production code.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>The one-liner for the call:</strong> "Omni's version control is a stack of model layers where the top layer wins — and git integration wraps that stack in the review, approval, and audit controls enterprise teams already trust."
+    </div>
+  </div>
+</section>
+
+<!-- LAYERS -->
+<section id="layers">
+  <div class="wrap">
+    <div class="eyebrow">The model stack</div>
+    <h2 class="section-title">The four layers, bottom to top</h2>
+    <p class="lead">Every model is a stack. Each layer is computed, then the next layer is laid on top of it. Read the stack from the bottom up — the baseline is your database, the top is the most specific, in-progress work.</p>
+
+    <div class="stack-axis">▲ Higher = wins / more specific / less permanent</div>
+    <div class="stack">
+      <div class="layer L-workbook">
+        <span class="tag">Sandbox / per-document</span>
+        <div class="lname">4 · Workbook Model <span class="winbadge">Top — wins locally</span></div>
+        <div class="ldesc">Ad-hoc business logic inside a single workbook. Layers on top of the branch (in branch mode) or on top of Shared (when not). Can be promoted into Shared.</div>
+      </div>
+      <div class="layer L-branch">
+        <span class="tag">Only exists in branch mode</span>
+        <div class="lname">3 · Branch (Shared extension)</div>
+        <div class="ldesc">Your under-development changes to shared logic. A temporary extension layer that gets merged into Shared. Disappears from the stack when branch mode is off.</div>
+      </div>
+      <div class="layer L-shared">
+        <span class="tag">Organization-wide</span>
+        <div class="lname">2 · Shared Model</div>
+        <div class="ldesc">The user-curated production layer: custom fields, joins, topics, metrics, labels, formats, descriptions. The "in-production" source of truth everyone sees.</div>
+      </div>
+      <div class="layer L-schema">
+        <span class="tag">Auto-generated · read-only</span>
+        <div class="lname">1 · Schema Model</div>
+        <div class="ldesc">Mirrors your raw database tables/views and serves as the baseline. Stays in sync with the warehouse. Not directly editable.</div>
+      </div>
+    </div>
+    <div class="callout navy">
+      <strong>Why this matters:</strong> when a field looks "wrong" in a workbook, the cause is almost always a higher layer overriding a lower one. Trace it top-down: Workbook → Branch → Shared → Schema.
+    </div>
+  </div>
+</section>
+
+<!-- WHICH LAYER WINS -->
+<section id="wins">
+  <div class="wrap">
+    <div class="eyebrow">Conflict resolution</div>
+    <h2 class="section-title">Which layer wins?</h2>
+    <p class="lead">There is one rule, and it's the opposite of git's merge-conflict prompts: <b>the highest layer present in the stack wins.</b> Omni doesn't ask you to resolve a conflict — it silently layers the top value over everything beneath it.</p>
+
+    <div class="card" style="background:var(--surface);text-align:center;padding:30px 24px;">
+      <div style="font-family:'Mulish';font-weight:700;font-size:1.05rem;color:var(--ink);line-height:2.2;">
+        <span class="chip c-sc">Schema</span><span class="op">→ overridden by →</span><span class="chip c-sh">Shared</span><span class="op">→ overridden by →</span><span class="chip c-br">Branch</span><span class="op">→ overridden by →</span><span class="chip c-wb">Workbook</span>
+      </div>
+      <p style="margin-top:16px;color:var(--muted);font-size:0.9rem;max-width:620px;margin-left:auto;margin-right:auto;">If two layers define the same field, the value from the layer furthest to the right is what you see. Lower layers still supply anything the higher layers don't redefine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IDE DROPDOWN DEMYSTIFIER -->
+<section id="ide">
+  <div class="wrap">
+    <div class="eyebrow">The confusing part, solved</div>
+    <h2 class="section-title">The IDE layer dropdowns, decoded</h2>
+    <p class="lead">The dropdown at the top of the model IDE doesn't change your model — it changes <b>which slice of the layer stack you're previewing.</b> The available options change depending on whether you're in branch mode. Toggle below to see exactly what each one shows.</p>
+
+    <div class="ide">
+      <div class="ide-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span style="font-family:'Mulish';font-weight:700;">Model IDE</span>
+        <div class="toggle" id="branchToggle">
+          <button data-mode="off" class="active">Not in branch mode</button>
+          <button data-mode="on">Branch mode ON</button>
+        </div>
+      </div>
+
+      <div class="mode-label" id="modeLabel">IDE view mode:</div>
+      <div class="mode-select" id="modeSelect"></div>
+
+      <div class="ide-body">
+        <div class="formula" id="formula"></div>
+        <div class="explain" id="explain"></div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:24px;">
+      <div class="card">
+        <h3 style="color:var(--purple);">Not in branch mode — 2 options</h3>
+        <p style="font-size:0.92rem;"><b>Model</b> — code from the in-production Shared model <em>only</em>. Does <b>not</b> show the Schema model.<br><br><b>Combined</b> — the net result of the Shared model merged with the Schema model. This is what users actually query.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--pink);">Branch mode ON — 3 options</h3>
+        <p style="font-size:0.92rem;"><b>Staged</b> — changes in your branch <em>only</em>.<br><b>Merged</b> — net result of your branch + in-production Shared, minus the Schema model.<br><b>Combined</b> — net result of branch + Shared + Schema (the full picture).</p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Mental model:</strong> "Staged/Model" = just my hand-written code. "Merged" = my code blended with production logic. "Combined" = everything including the auto-generated schema baseline — what a query actually runs against. The Workbook model always layers on top of whichever of these is active.
+    </div>
+  </div>
+</section>
+
+<!-- GIT INTEGRATION -->
+<section id="git">
+  <div class="wrap">
+    <div class="eyebrow">Governance &amp; control</div>
+    <h2 class="section-title">Git integration: model changes under enterprise control</h2>
+    <p class="lead">Connecting git brings your semantic model under the same governance your engineering org already trusts — pull-request review, approvals, branch protection, and a complete version history living in <b>your</b> repository. Omni and your git provider stay in lockstep on the correct state of the model, with the <b>merged result of the Shared + Schema models</b> versioned in the repo as the system of record.</p>
+
+    <div class="grid g2">
+      <div class="card top-accent">
+        <h3>🔑 SSH read-write deploy key</h3>
+        <p>Omni operates over SSH using a read-write deploy key you add to the repo. You add Omni's generated key to your provider; Omni reads and commits without storing account credentials.</p>
+      </div>
+      <div class="card top-accent">
+        <h3>🔔 Reacts only to Pull Request events</h3>
+        <p>Until a Pull Request exists, changes in Omni are <b>not</b> automatically synced to git. Omni listens to PR-related webhook events only — other git events aren't currently supported.</p>
+      </div>
+      <div class="card top-accent">
+        <h3>🌿 Optional: branches from PRs</h3>
+        <p>A config setting tells Omni to create a branch <em>in Omni</em> based on the git branch used in a PR — handy for testing an incoming PR before it lands.</p>
+      </div>
+      <div class="card top-accent">
+        <h3>📥 Follower mode (read-only)</h3>
+        <p>A follower model pulls in the model from a specified git branch whenever it receives a merge-PR webhook. Great for keeping multiple instances/connections in sync — as long as the schema is uniform.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Edit in Omni, not directly in git.</strong> If you commit a change outside Omni (direct git commit in a PR) that fails validation, Omni will <b>force-push its current state back into git</b>, potentially overwriting your commit. Make changes in Omni or via the Omni API.
+    </div>
+  </div>
+</section>
+
+<!-- THE FLOW -->
+<section id="flow">
+  <div class="wrap">
+    <div class="eyebrow">End to end</div>
+    <h2 class="section-title">The development flow</h2>
+    <p class="lead">The everyday loop, whether or not git is attached. Branch mode is where coordinated model + content changes are staged and tested before they hit production.</p>
+
+    <div class="flowrow">
+      <div class="step"><div class="num">1</div><h4>Enter branch mode</h4><p>Adds the branch layer. Make model changes + attach document drafts here, isolated from production.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="num">2</div><h4>Develop &amp; preview</h4><p>Use Staged / Merged / Combined to preview. Refresh schema inside the branch if the DB changed.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="num">3</div><h4>Validate</h4><p>Run the Content Validator to catch broken references <em>before</em> merging.</p></div>
+    </div>
+    <div class="flowrow" style="margin-top:14px;">
+      <div class="step"><div class="num">4</div><h4>Create Pull Request</h4><p>If git is connected, the "Create Pull Request" button pushes the branch to git and opens/updates the PR. This is the event Omni reacts to.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="num">5</div><h4>Merge</h4><p>Merging the branch promotes the model into Shared and publishes the attached document drafts. On merge to the base branch, git + Omni sync.</p></div>
+    </div>
+    <div class="callout navy">
+      <strong>Two ways to make changes:</strong> <b>Branch mode</b> for coordinated model + multi-document changes (required when git is on); <b>Document drafts</b> for a quick single-document edit that doesn't touch the model.
+    </div>
+  </div>
+</section>
+
+<!-- BEST PRACTICES -->
+<section id="best">
+  <div class="wrap">
+    <div class="eyebrow">Do this</div>
+    <h2 class="section-title">Best practices</h2>
+    <div class="card">
+      <div class="bp"><div class="k">🛡️</div><div class="t"><b>Require pull requests.</b> Enable "Pull request required" so all changes route through a PR instead of direct commits. Layer git provider branch-protection rules on top for review enforcement.</div></div>
+      <div class="bp"><div class="k">✅</div><div class="t"><b>Always edit in Omni.</b> The IDE validates YAML before it's committed, avoiding the force-push-reset behavior triggered by invalid direct commits.</div></div>
+      <div class="bp"><div class="k">🔍</div><div class="t"><b>Validate before merge.</b> Run the Content Validator to surface broken field/joins references proactively — Omni's model favors prevention over post-merge recovery.</div></div>
+      <div class="bp"><div class="k">🌿</div><div class="t"><b>Don't follow <code>main</code> in follower mode.</b> Make code promotion explicit with a release PR to a dedicated branch (e.g. <code>release-to-prod-YYYYMMDD</code>), and enable "always create branches" on followers so they auto-detect merges.</div></div>
+      <div class="bp"><div class="k">🧪</div><div class="t"><b>Create a branch from the PR on followers.</b> Lets you test an incoming PR on the follower before promoting it.</div></div>
+      <div class="bp"><div class="k">📦</div><div class="t"><b>Keep Omni and dbt in separate branches</b> in a monorepo, so dbt can build first and you avoid cross-tool merge conflicts.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO REVERT -->
+<section id="revert">
+  <div class="wrap">
+    <div class="eyebrow">When you need to undo</div>
+    <h2 class="section-title">How to revert</h2>
+    <p class="lead">Omni's safety net is layered too — from least to most drastic.</p>
+    <div class="card revert">
+      <div class="bp"><div class="k">1</div><div class="t"><b>Abandon a branch (before merge).</b> Simplest case: just delete the branch without merging. Use the branch management page (gear icon) or <code>Model &gt; Branch</code>. Nothing reaches production.</div></div>
+      <div class="bp"><div class="k">2</div><div class="t"><b>Discard a document draft.</b> For a draft attached to a branch, discard it and create a fresh one — leaves the model untouched.</div></div>
+      <div class="bp"><div class="k">3</div><div class="t"><b>Restore a previous model version (after merge).</b> Open <b>Model History</b> (clock icon in the IDE's left nav) → pick a version → <b>Preview restore</b> to see the diff → <b>Restore this version</b>. This is how you effectively undo a merge.</div></div>
+      <div class="bp"><div class="k">4</div><div class="t"><b>Branch from a point before the change.</b> When creating a branch, use the "Specific version" option to branch from a known-good state prior to the bad merge, then fix forward.</div></div>
+    </div>
+    <div class="callout">
+      <strong>Note:</strong> Omni doesn't expose a single "undo merge" button. The supported path to reverse a merged change is Model History restore (step 3). Validate before merging and you'll rarely need it.
+    </div>
+  </div>
+</section>
+
+<!-- GOTCHAS & LIMITATIONS -->
+<section id="gotchas">
+  <div class="wrap">
+    <div class="eyebrow">Read before you wire it up</div>
+    <h2 class="section-title">Gotchas &amp; limitations</h2>
+    <p class="lead">The sharp edges — keep these at the front of your mind during a git-integrated POC.</p>
+    <div class="gotchas">
+      <div class="got"><div class="warnic">⚠️</div><div><b>Invalid direct commits get force-pushed away.</b> Commit invalid YAML directly to the repo and Omni's schema refresh fails — Omni then authors a commit resetting git to <em>its</em> current state, which can overwrite other people's changes. Edit in Omni instead.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>Omni reacts only to Pull Request events.</b> No PR, no sync. Other git events (arbitrary pushes, tags, etc.) are not currently supported triggers.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>Follower mode is strictly read-only.</b> A follower only pulls the model from its configured branch on a merge-PR webhook. Don't expect to author changes on a follower.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>Uniform schema is assumed.</b> If schema models differ between systems, Omni's attempt to reconcile your model against the schema can break things. Mismatched schemas across instances/connections is <em>not a supported use case</em>.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>It's not git's conflict model.</b> No interactive merge-conflict resolution — highest layer silently wins. Two people editing the same field won't get a conflict prompt; the top layer just overrides.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>Git pushes can fail on protected branches.</b> Branch protection rules can block Omni's system syncs. Configure bypass rules, or require PRs for system syncs (with Branch Based Schema Refresh enabled).</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>No single "undo merge."</b> Reversing a merged change means restoring a prior version via Model History — there's no one-click rollback of a completed merge.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="src"><b>Sources:</b> Omni Version Control overview deck &amp; Omni-git flowchart (internal), and Omni docs — <a href="https://docs.omni.co/content/develop/branch-mode">Branch Mode</a>, <a href="https://docs.omni.co/integrations/git/index">Git Integration</a>, <a href="https://docs.omni.co/integrations/git/best-practices">Git Best Practices</a>, <a href="https://docs.omni.co/integrations/git/follower-mode">Follower Mode</a>, <a href="https://docs.omni.co/modeling/develop/history">Model History</a>, <a href="https://docs.omni.co/integrations/git/troubleshooting">Troubleshooting</a>.</p>
+    <p class="src">Internal training &amp; leave-behind asset · <span class="logo" style="font-size:1rem;color:var(--pink);">omni</span></p>
+  </div>
+</footer>
+
+<script>
+  var content = {
+    off: {
+      label: "IDE view mode (not in branch mode):",
+      modes: ["Model","Combined"],
+      data: {
+        "Model": {
+          formula: ['c-sh','Shared'],
+          text: "Shows code from the <b>in-production Shared model only</b>. It does <b>not</b> show the Schema model — so auto-generated fields from your tables won't appear here. Use it to read exactly what's been hand-curated."
+        },
+        "Combined": {
+          formula: ['c-sh','Shared','+','c-sc','Schema'],
+          text: "The net result of the <b>Shared model merged with the Schema model</b>. This is what users actually query against — curated logic on top of the live database baseline."
+        }
+      }
+    },
+    on: {
+      label: "IDE view mode (branch mode ON):",
+      modes: ["Staged","Merged","Combined"],
+      data: {
+        "Staged": {
+          formula: ['c-br','Branch'],
+          text: "Changes in <b>your branch only</b> — just the edits you've staged in this branch, nothing else layered in. Use it to review precisely what you're about to merge."
+        },
+        "Merged": {
+          formula: ['c-br','Branch','+','c-sh','Shared','-','c-sc','Schema'],
+          text: "Net result of <b>your branch + the in-production Shared model, minus the Schema model</b>. Shows how your changes blend with production curated logic, without the auto-generated schema baseline."
+        },
+        "Combined": {
+          formula: ['c-br','Branch','+','c-sh','Shared','+','c-sc','Schema'],
+          text: "Net result of <b>branch + Shared + Schema</b> — the complete picture, including the database baseline. Closest to what a real query will resolve to once merged."
+        }
+      }
+    }
+  };
+
+  var state = { branch: 'off', mode: 'Model' };
+
+  function renderModes(){
+    var c = content[state.branch];
+    document.getElementById('modeLabel').textContent = c.label;
+    var sel = document.getElementById('modeSelect');
+    sel.innerHTML = '';
+    c.modes.forEach(function(m){
+      var b = document.createElement('button');
+      b.textContent = m;
+      if(m === state.mode) b.className = 'active';
+      b.onclick = function(){ state.mode = m; renderModes(); renderBody(); };
+      sel.appendChild(b);
+    });
+  }
+
+  function renderBody(){
+    var d = content[state.branch].data[state.mode];
+    var f = document.getElementById('formula');
+    var html = '<b>Showing: </b>';
+    for(var i=0;i<d.formula.length;i++){
+      var t = d.formula[i];
+      if(t === '+' || t === '-'){ html += '<span class="op">'+t+'</span>'; }
+      else if(t.indexOf('c-') === 0){ /* class, paired with next */
+        var name = d.formula[i+1];
+        html += '<span class="chip '+t+'">'+name+'</span>';
+        i++;
+      }
+    }
+    f.innerHTML = html;
+    document.getElementById('explain').innerHTML = d.text;
+  }
+
+  document.querySelectorAll('#branchToggle button').forEach(function(btn){
+    btn.onclick = function(){
+      document.querySelectorAll('#branchToggle button').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      state.branch = btn.dataset.mode;
+      state.mode = content[state.branch].modes[0];
+      renderModes(); renderBody();
+    };
+  });
+
+  renderModes();
+  renderBody();
+</script>
+
+</body>
+</html>

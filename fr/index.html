@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les guides Omni — Explications visuelles de la plateforme Omni</title>
+<meta name="description" content="Une collection de guides visuels de la plateforme analytique Omni : le semantic layer, les topics, l'access &amp; governance, et le version control avec git.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF5789; --pink-cta:#FF4994; --navy:#272D6D; --blue:#00A1FF;
+    --purple:#4D59E2; --yellow:#E8BF43;
+    --ink:#070808; --ink2:#3F4755; --muted:#6F7780;
+    --white:#fff; --bg:#FAFAFA; --surface:#F5F7F9; --pinktint:#FFF0F4;
+    --line:rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--ink2);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Mulish',sans-serif;color:var(--ink);margin:0;}
+  p{margin:0 0 1em;}
+  a{color:var(--pink-cta);text-decoration:none;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Header ---------- */
+  header.hero{background:var(--pink);color:#fff;padding:34px 0 76px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .logo{font-family:'Mulish';font-weight:800;font-size:1.5rem;color:#fff;display:inline-block;position:relative;letter-spacing:-0.02em;}
+  .logo::after{content:"";display:block;height:4px;width:100%;background:#fff;border-radius:2px;margin-top:2px;}
+  .lang{display:flex;gap:4px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);padding:4px;border-radius:999px;}
+  .lang a{color:#fff;font-weight:600;font-size:0.82rem;padding:5px 14px;border-radius:999px;transition:background .15s;}
+  .lang a.active{background:#fff;color:var(--pink);}
+  .lang a:not(.active):hover{background:rgba(255,255,255,0.22);}
+  header.hero h1{color:#fff;font-size:3rem;font-weight:800;line-height:1.08;margin:46px 0 16px;letter-spacing:-0.02em;max-width:820px;}
+  header.hero p.sub{color:#fff;font-size:1.2rem;max-width:720px;opacity:0.96;margin-bottom:0;}
+  .hero-pill{display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);color:#fff;font-weight:600;font-size:0.8rem;padding:6px 14px;border-radius:999px;margin-top:28px;}
+
+  /* ---------- Cards ---------- */
+  main{padding:0 0 40px;}
+  .deck{margin-top:-44px;}
+  .eyebrow{font-family:'Inter';font-weight:600;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--pink);margin:0 0 18px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:820px){.grid{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;border-top:4px solid var(--pink);box-shadow:0 4px 24px rgba(39,45,109,0.05);display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;text-decoration:none;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 34px rgba(39,45,109,0.12);}
+  .card .ic{font-size:1.9rem;margin-bottom:12px;line-height:1;}
+  .card h3{font-size:1.3rem;font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:-0.01em;}
+  .card p{font-size:0.96rem;color:var(--ink2);margin:0 0 18px;flex:1;}
+  .card .go{font-family:'Mulish';font-weight:700;font-size:0.92rem;color:var(--pink-cta);display:inline-flex;align-items:center;gap:6px;}
+  .card.c-blue{border-top-color:var(--blue);} .card.c-blue .go{color:var(--blue);}
+  .card.c-purple{border-top-color:var(--purple);} .card.c-purple .go{color:var(--purple);}
+  .card.c-navy{border-top-color:var(--navy);} .card.c-navy .go{color:var(--navy);}
+
+  footer{padding:36px 0 60px;color:var(--muted);font-size:0.85rem;border-top:1px solid var(--line);margin-top:20px;}
+  footer .logo{font-size:1rem;color:var(--pink);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="logo">omni</span>
+      <nav class="lang" aria-label="Langue">
+        <a href="../index.html">EN</a>
+        <a href="index.html" class="active">FR</a>
+      </nav>
+    </div>
+    <h1>Omni, expliqué visuellement</h1>
+    <p class="sub">Une série de guides visuels de la plateforme Omni — les concepts qui permettent à l'analytics de passer à l'échelle, du semantic layer à la governance.</p>
+    <div class="hero-pill">4 guides · pensés pour les calls, les démos et l'onboarding</div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap deck">
+    <p class="eyebrow">Choisissez un guide</p>
+    <div class="grid">
+
+      <a class="card" href="why-semantic-layer.html">
+        <div class="ic">🧱</div>
+        <h3>Pourquoi un semantic layer&nbsp;?</h3>
+        <p>La différence entre une analytics qui passe à l'échelle et une analytics qui se fragmente en silence — et pourquoi une définition partagée de vos métriques est le socle sur lequel tout le reste se construit.</p>
+        <span class="go">Lire le guide →</span>
+      </a>
+
+      <a class="card c-blue" href="omni-topics-explainer.html">
+        <div class="ic">🧭</div>
+        <h3>Comprendre les Topics</h3>
+        <p>Les topics sont la couche de présentation du modèle Omni — le pont soigné entre vos tables brutes du warehouse et les personnes (et l'IA) qui posent des questions. Comment les cadrer et comment ils se compilent en SQL.</p>
+        <span class="go">Lire le guide →</span>
+      </a>
+
+      <a class="card c-purple" href="omni-access-governance-explainer.html">
+        <div class="ic">🔐</div>
+        <h3>Access &amp; Governance</h3>
+        <p>Comment Omni contrôle qui voit quoi — par couches, de l'organisation jusqu'à une seule cellule. Roles, content permissions, user attributes et patterns multi-tenant, présentés selon qui contrôle chaque mécanisme.</p>
+        <span class="go">Lire le guide →</span>
+      </a>
+
+      <a class="card c-navy" href="omni-git-version-control-explainer.html">
+        <div class="ic">🌿</div>
+        <h3>Version Control &amp; Git</h3>
+        <p>Comment fonctionne le version control interne d'Omni, quel layer du modèle « l'emporte » réellement, comment il se synchronise avec git, et comment revenir en arrière quand quelque chose dérape.</p>
+        <span class="go">Lire le guide →</span>
+      </a>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Supports de formation et documents à laisser · <span class="logo">omni</span></p>
+  </div>
+</footer>
+
+</body>
+</html>

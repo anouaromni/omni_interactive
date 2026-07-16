@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Topics in Omni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Core brand palette */
+    --pink:#FF5FA2;        /* Omni Pink */
+    --deep-pink:#4D122C;   /* dark bg / body text on light */
+    --rich-black:#220411;  /* high-contrast bg & text */
+    --warm-white:#FCFCF7;  /* the page */
+    --light-gray:#EFE9E3;  /* surface */
+    /* Supporting palette (accents / data viz only) */
+    --blue:#0F9BFF; --light-blue:#C7EEFF;
+    --orange:#FF7B3A; --yellow:#FFB331; --light-yellow:#FFF0AF;
+    --green:#80C501;
+    /* roles */
+    --ink:#220411; --ink2:#4D122C; --muted:#818181;
+    --white:#FFFFFF; --bg:#FCFCF7; --surface:#EFE9E3;
+    --success:#3f7a00;
+    --line:rgba(77,18,44,0.12);
+    --pink-tint:rgba(255,95,162,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink2);
+    font-family:'Inter',sans-serif; line-height:1.6; font-size:16px;
+  }
+  h1,h2,h3,h4{font-family:'Mulish',sans-serif; color:var(--ink); margin:0;}
+  code,pre{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Logo ---------- */
+  .logo{font-family:'Mulish';font-weight:800;font-size:1.35rem;letter-spacing:-.5px;display:inline-block;line-height:1;color:var(--deep-pink);}
+  .logo .bar{display:block;height:4px;width:100%;background:var(--pink);border-radius:2px;margin-top:3px;}
+  .logo.on-pink{color:var(--deep-pink);}
+  .logo.on-pink .bar{background:var(--deep-pink);}
+
+  /* ---------- Top nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(252,252,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;gap:24px;height:60px;}
+  nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;}
+  nav .links a{color:var(--ink2);text-decoration:none;font-size:.82rem;font-weight:600;white-space:nowrap;}
+  nav .links a:hover{color:var(--pink);}
+  @media(max-width:940px){nav .links{display:none;}}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--pink);color:var(--deep-pink);padding:64px 0 72px;}
+  .hero h1{color:var(--deep-pink);font-size:3rem;font-weight:800;line-height:1.08;margin:28px 0 16px;letter-spacing:-1px;}
+  .hero p{color:var(--deep-pink);font-size:1.2rem;max-width:680px;}
+  .hero .kicker{font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.78rem;}
+
+  /* ---------- Section ---------- */
+  section{padding:62px 0;border-bottom:1px solid var(--line);}
+  .eyebrow{color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:.78rem;margin-bottom:10px;}
+  h2{font-size:2rem;font-weight:800;letter-spacing:-.5px;margin-bottom:14px;}
+  .lead{font-size:1.12rem;color:var(--ink2);max-width:760px;margin-bottom:8px;}
+  h3{font-size:1.25rem;font-weight:700;}
+
+  /* ---------- Cards ---------- */
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;}
+  .grid{display:grid;gap:18px;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:820px){.g3,.g2{grid-template-columns:1fr;}}
+  .card .num{font-family:'Mulish';font-weight:800;font-size:1.6rem;color:var(--pink);line-height:1;}
+  .card h4{font-size:1.05rem;margin:10px 0 6px;}
+  .card p{margin:0;font-size:.95rem;}
+  .pill{display:inline-block;background:var(--pink-tint);color:var(--pink);font-weight:700;font-size:.72rem;padding:3px 10px;border-radius:20px;letter-spacing:.3px;}
+
+  /* ---------- Layer stack diagram ---------- */
+  .stack{display:flex;flex-direction:column;gap:14px;margin-top:26px;}
+  .layer{position:relative;border-radius:12px;padding:20px 22px;color:#fff;overflow:hidden;}
+  .layer h4{color:#fff;font-size:1.15rem;}
+  .layer small{display:block;opacity:.94;font-size:.9rem;margin-top:4px;color:#fff;font-weight:500;}
+  .layer .tag{position:absolute;top:16px;right:20px;font-size:.7rem;font-weight:700;letter-spacing:.5px;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:20px;}
+  .l-db{background:var(--rich-black);}
+  .l-schema{background:var(--deep-pink);}
+  .l-shared{background:var(--blue);}
+  .l-topic{background:var(--pink);color:var(--deep-pink);}
+  .l-topic h4,.l-topic small{color:var(--deep-pink);}
+  .l-topic .tag{background:rgba(77,18,44,.18);color:var(--deep-pink);}
+  .l-consume{background:var(--light-gray);color:var(--ink);border:1px dashed rgba(77,18,44,.22);}
+  .l-consume h4{color:var(--ink);}
+  .l-consume small{color:var(--ink2);}
+  .l-consume .tag{background:rgba(77,18,44,.10);color:var(--muted);}
+  .arrow-up{text-align:center;color:var(--muted);font-size:1.1rem;line-height:.4;}
+
+  /* ---------- Dim vs Measure ---------- */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;}
+  @media(max-width:820px){.vs{grid-template-columns:1fr;}}
+  .vs .col{border-radius:12px;padding:22px;border:1px solid var(--line);}
+  .vs .dim{background:var(--light-blue);border-color:rgba(15,155,255,.3);}
+  .vs .mea{background:var(--pink-tint);border-color:rgba(255,95,162,.28);}
+  .vs h4{font-size:1.2rem;display:flex;align-items:center;gap:10px;}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block;}
+  .vs ul{margin:12px 0 0;padding-left:18px;}
+  .vs li{margin-bottom:7px;font-size:.95rem;}
+
+  /* ---------- SQL worked example ---------- */
+  .sqlbox{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;}
+  @media(max-width:900px){.sqlbox{grid-template-columns:1fr;}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .panel .head{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:.85rem;color:var(--ink);background:var(--surface);font-family:'Mulish';}
+  pre.code{margin:0;padding:16px;font-size:.82rem;line-height:1.65;overflow-x:auto;background:var(--rich-black);color:#f4eef0;}
+  pre.code .cm{color:#a98a98;}
+  .tk{border-radius:4px;padding:1px 3px;cursor:default;transition:.15s;}
+  .tk-base{background:rgba(255,179,49,.20);color:#ffce7a;border-bottom:2px solid var(--yellow);}
+  .tk-dim{background:rgba(15,155,255,.20);color:#7cc8ff;border-bottom:2px solid var(--blue);}
+  .tk-mea{background:rgba(255,95,162,.22);color:#ff9bc6;border-bottom:2px solid var(--pink);}
+  .tk-join{background:rgba(255,123,58,.22);color:#ffb088;border-bottom:2px solid var(--orange);}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:.85rem;}
+  .legend span{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--ink2);}
+  .legend i{width:14px;height:14px;border-radius:3px;display:inline-block;}
+  .fieldrow{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem;}
+  .fieldrow:last-child{border-bottom:none;}
+  .badge{font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap;margin-top:2px;}
+  .b-base{background:rgba(255,179,49,.22);color:#8a5e00;}
+  .b-dim{background:var(--light-blue);color:#0066b3;}
+  .b-mea{background:var(--pink-tint);color:var(--pink);}
+
+  /* ---------- Grain interactive ---------- */
+  .grainpick{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+  .gbtn{flex:1;min-width:170px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;transition:.15s;font-family:'Inter',sans-serif;}
+  .gbtn .gb-base{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);}
+  .gbtn .gb-name{font-family:'Mulish';font-weight:800;font-size:1.1rem;color:var(--ink);margin-top:3px;}
+  .gbtn .gb-row{font-size:.8rem;color:var(--ink2);margin-top:2px;}
+  .gbtn:hover{border-color:var(--pink);}
+  .gbtn.active{border-color:var(--pink);background:var(--pink-tint);}
+  .grainout{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:900px){.grainout{grid-template-columns:1fr;}}
+  .grainsql,.graininfo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+  .grainsql .head,.graininfo .head{padding:12px 16px;border-bottom:1px solid var(--line);font-family:'Mulish';font-weight:700;font-size:.85rem;color:var(--ink);background:var(--surface);}
+  .grainsql pre{margin:0;padding:16px;font-size:.8rem;line-height:1.6;background:var(--rich-black);color:#f4eef0;overflow-x:auto;font-family:'JetBrains Mono',monospace;}
+  .grainsql pre .hl{color:#ffce7a;}
+  .grainsql pre .cm{color:#a98a98;}
+  .graininfo .body{padding:16px 18px;}
+  .grain-grain{font-family:'Mulish';font-weight:800;font-size:1.15rem;color:var(--pink);line-height:1.15;}
+  .grain-count{font-size:.88rem;margin:9px 0 14px;padding:9px 12px;background:var(--light-yellow);border-radius:8px;color:var(--ink);}
+  .grain-count b{font-family:'JetBrains Mono',monospace;}
+  .glist{margin:0 0 12px;}
+  .glabel{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:5px;}
+  .glabel.good{color:var(--success);}
+  .glabel.bad{color:var(--orange);}
+  .glist ul{margin:0;padding-left:18px;}
+  .glist li{font-size:.88rem;margin-bottom:4px;}
+  .survives{font-size:.86rem;background:var(--light-blue);border-radius:8px;padding:9px 12px;color:var(--ink);}
+
+  /* ---------- Callouts ---------- */
+  .callout{border-left:6px solid var(--pink);background:var(--pink-tint);border-radius:0 12px 12px 0;padding:16px 20px;margin:22px 0;}
+  .callout.warn{border-color:var(--yellow);background:var(--light-yellow);}
+  .callout.navy{border-color:var(--deep-pink);background:rgba(77,18,44,.06);}
+  .callout strong{color:var(--ink);}
+  .callout p{margin:6px 0 0;font-size:.96rem;}
+
+  /* ---------- Decision flow ---------- */
+  .flow{display:flex;flex-direction:column;gap:0;margin-top:10px;}
+  .flow .q{background:var(--deep-pink);color:#fff;border-radius:10px;padding:14px 18px;font-weight:600;}
+  .flow .down{text-align:center;color:var(--muted);font-size:1.2rem;margin:6px 0;}
+  .flow .yes{background:var(--pink-tint);border:1px solid rgba(255,95,162,.28);border-radius:10px;padding:12px 18px;font-size:.92rem;}
+  .flow .yes b{color:var(--pink);}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--ink2);font-family:'Inter';}
+  .tab.active{background:var(--pink);color:var(--deep-pink);border-color:var(--pink);}
+  .tabpane{display:none;margin-top:14px;}
+  .tabpane.active{display:block;}
+  pre.yaml{margin:0;background:var(--rich-black);color:#f4eef0;border-radius:12px;padding:18px;font-size:.82rem;line-height:1.6;overflow-x:auto;}
+  pre.yaml .k{color:#ff9bc6;}
+  pre.yaml .v{color:#bfe89a;}
+  pre.yaml .cm{color:#a98a98;}
+
+  table.t{width:100%;border-collapse:collapse;margin-top:20px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  table.t th{background:var(--deep-pink);color:#fff;text-align:left;padding:12px 14px;font-family:'Mulish';font-size:.85rem;}
+  table.t td{padding:11px 14px;border-top:1px solid var(--line);font-size:.9rem;vertical-align:top;}
+  table.t tr:nth-child(even) td{background:var(--surface);}
+
+  .footer{padding:40px 0 60px;color:var(--muted);font-size:.85rem;text-align:center;}
+  .footer a{color:var(--pink);}
+  ul.clean{list-style:none;padding:0;margin:14px 0 0;}
+  ul.clean li{padding-left:26px;position:relative;margin-bottom:10px;font-size:.97rem;}
+  ul.clean li:before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--pink);}
+  .sub{font-size:.9rem;color:var(--muted);margin-top:4px;}
+  code{background:rgba(77,18,44,.07);padding:1px 5px;border-radius:4px;font-size:.9em;color:var(--deep-pink);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="logo">omni<span class="bar"></span></span>
+    <div class="links">
+      <a href="#layers">The Layers</a>
+      <a href="#whatis">What's a Topic</a>
+      <a href="#factors">Build Factors</a>
+      <a href="#dimmea">Dimensions vs Measures</a>
+      <a href="#sql">SQL Composition</a>
+      <a href="#grain">Setting the Grain</a>
+      <a href="#joins">Joins &amp; Fan-out</a>
+      <a href="#bp">Best Practices</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="logo on-pink">omni<span class="bar"></span></span>
+    <div class="kicker" style="margin-top:30px;">Modeling · Developer Enablement</div>
+    <h1>Understanding Topics</h1>
+    <p>Topics are the presentation layer of the Omni model — the curated bridge between your raw warehouse tables and the people (and AI) asking questions. This is how they fit together, how to scope them, and how they compile to SQL.</p>
+  </div>
+</header>
+
+<!-- ============ LAYERS ============ -->
+<section id="layers">
+  <div class="wrap">
+    <div class="eyebrow">The big picture</div>
+    <h2>Schema model, semantic layer &amp; topics</h2>
+    <p class="lead">Omni layers three things on top of your database. Each layer adds curation without rewriting the one below it. Logic flows <strong>up</strong>: lower layers are the source of truth, higher layers reshape them for a use case.</p>
+
+    <div class="stack">
+      <div class="layer l-consume">
+        <span class="tag">CONSUMPTION</span>
+        <h4>Workbooks · Dashboards · Blobby (AI)</h4>
+        <small>Where people ask questions. AI queries are required to route through topics — so a good topic is what makes Blobby reliable.</small>
+      </div>
+      <div class="arrow-up">▲</div>
+      <div class="layer l-topic">
+        <span class="tag">TOPICS — presentation layer</span>
+        <h4>Curated, business-friendly datasets</h4>
+        <small>A <code style="color:var(--deep-pink);background:rgba(77,18,44,.14);padding:1px 5px;border-radius:4px;">base_view</code> plus a chosen set of joins, fields, filters, and labels — scoped to one audience or question family. Topics <em>reshape</em> the shared model; they don't store new logic that belongs lower down.</small>
+      </div>
+      <div class="arrow-up">▲</div>
+      <div class="layer l-shared">
+        <span class="tag">SHARED / SEMANTIC LAYER</span>
+        <h4>Governed business logic — views, measures, relationships</h4>
+        <small>The user-curated extension layer. Reusable measures, dimensions, joins and metadata defined once in <strong>view files</strong> and <strong>relationship files</strong>, available to every topic. This is your source of truth for "what does revenue mean."</small>
+      </div>
+      <div class="arrow-up">▲</div>
+      <div class="layer l-schema">
+        <span class="tag">SCHEMA MODEL</span>
+        <h4>Auto-generated mirror of your warehouse</h4>
+        <small>Stays in sync with raw database tables/views as a baseline. Not directly editable — it's the foundation the shared layer extends.</small>
+      </div>
+      <div class="arrow-up">▲</div>
+      <div class="layer l-db">
+        <span class="tag">WAREHOUSE</span>
+        <h4>Snowflake · BigQuery · Databricks · Redshift · …</h4>
+        <small>Your actual data. Omni queries it live; nothing is copied.</small>
+      </div>
+    </div>
+
+    <div class="callout navy">
+      <strong>The mental model:</strong>
+      <p>The <em>schema model</em> reflects the database. The <em>semantic layer</em> (views + relationships) holds shared, governed logic. <em>Topics</em> are the UI layer that picks and arranges that logic for a specific audience. A change made in a topic file <strong>supersedes</strong> the logic from the layers below it — which is exactly why you keep shareable logic <em>down</em> in views and put only use-case curation <em>up</em> in topics.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT IS A TOPIC ============ -->
+<section id="whatis">
+  <div class="wrap">
+    <div class="eyebrow">Scoping</div>
+    <h2>How do you know what should be a topic?</h2>
+    <p class="lead">Coming from tools like Metabase or Looker, the instinct is to build <em>wide</em> — one big topic per table that answers everything. In Omni, <strong>focused beats broad.</strong> A topic is the presentation layer, not a mirror of what a table <em>can</em> do.</p>
+
+    <div class="callout warn">
+      <strong>Why narrow wins:</strong>
+      <p>Broad topics create more joins than needed, harder governance, and <em>worse</em> AI answers — when Blobby has 200 fields to choose from, it picks wrong more often. Focused topics give cleaner field pickers, simpler access control, and sharper AI results because the context is unambiguous. A topic can be as small as a single table.</p>
+    </div>
+
+    <h3 style="margin-top:34px;">The 3 reasons to split out a separate topic</h3>
+    <p class="sub">If none of these apply, you probably don't need a new topic — extend an existing one.</p>
+    <div class="grid g3" style="margin-top:18px;">
+      <div class="card">
+        <div class="num">01</div>
+        <h4>Different foundational object</h4>
+        <p>You're describing a fundamentally different <em>thing</em> — feature-usage events vs. customer profiles vs. MRR records. This dictates your <code>base_view</code>.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h4>Different fundamental constraint</h4>
+        <p>A mandatory filter or data subset always applies — all customers vs. churned-only, or always scoped to one region. Use <code>always_where</code> or <code>default_filters</code>.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h4>Different primary audience</h4>
+        <p>The same data means different things to different teams — the <code>users</code> table is "Customers" to Sales, "Users" to Eng, "Prospects" to Marketing. Drives labels, joins &amp; field visibility.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px;">Decision flow</h3>
+    <div class="flow">
+      <div class="q">Is this a fundamentally different object, constraint, or audience than an existing topic?</div>
+      <div class="down">▼</div>
+      <div class="yes"><b>No →</b> Add the fields/joins to the existing topic, or define them in the underlying view so any topic can use them.</div>
+      <div class="down">▼</div>
+      <div class="yes"><b>Yes →</b> Create a new topic. Pick the right <code>base_view</code>, add only the joins that audience needs, and curate the field list.</div>
+    </div>
+
+    <div class="callout">
+      <strong>Worked scope example — one dashboard, three topics.</strong>
+      <p>A single "SaaS Metrics" board backed by one MRR table <em>could</em> be one topic. Better: three focused topics — e.g. <em>MRR Movements</em>, <em>Customer Accounts</em>, <em>Feature Usage</em> — each scoped to a clear foundational object. The dashboard assembles tiles from all three. <strong>Assembly happens at the dashboard layer, not by cramming everything into one topic.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACTORS ============ -->
+<section id="factors">
+  <div class="wrap">
+    <div class="eyebrow">Construction</div>
+    <h2>What to consider when building a topic</h2>
+    <div class="grid g2" style="margin-top:22px;">
+      <div class="card"><span class="pill">AUDIENCE</span><h4 style="margin-top:12px;">Build for people, not schemas</h4><p>Name and organize around departments and use cases (Sales, Finance, Marketing) — not around how the database happens to be laid out.</p></div>
+      <div class="card"><span class="pill">SIZE</span><h4 style="margin-top:12px;">Keep it small &amp; focused</h4><p>Smaller topics navigate faster, run faster, and give a better field picker. Resist the urge to include "everything this table can do."</p></div>
+      <div class="card"><span class="pill">COMPLEXITY</span><h4 style="margin-top:12px;">Watch the Diagram tab</h4><p>If a topic creeps past ~20 tables or ~50 join relationships, that's a strong signal to split it. Complexity hurts performance and AI accuracy.</p></div>
+      <div class="card"><span class="pill">JOINS</span><h4 style="margin-top:12px;">Only the joins that audience needs</h4><p>Every extra join is more risk of fan-out and slower queries. The join tree should map to the questions this topic exists to answer.</p></div>
+      <div class="card"><span class="pill">GOVERNANCE</span><h4 style="margin-top:12px;">Plan access &amp; default filters</h4><p>Topics control which fields and rows users see (access grants, access filters). Bake in <code>default_filters</code> for the noise you want hidden by default.</p></div>
+      <div class="card"><span class="pill">GRAIN</span><h4 style="margin-top:12px;">Choose the base view deliberately</h4><p>The <code>base_view</code> sets the grain — one row per <em>what</em>. It decides which analyses are even possible. See the next section.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIM VS MEASURE ============ -->
+<section id="dimmea">
+  <div class="wrap">
+    <div class="eyebrow">Fundamentals</div>
+    <h2>Dimensions vs. measures</h2>
+    <p class="lead">Every field in a topic is one of two things. The distinction isn't cosmetic — it's exactly what tells Omni's SQL generator where to put the field.</p>
+
+    <div class="vs">
+      <div class="col dim">
+        <h4><span class="dot" style="background:var(--blue);"></span> Dimensions</h4>
+        <p style="margin-top:4px;"><em>Attributes that describe a row.</em> The "by what" you slice and group — dates, names, statuses, categories.</p>
+        <ul>
+          <li><strong>Not aggregated.</strong> One value per row of the underlying grain.</li>
+          <li>Used for segmentation and grouping.</li>
+          <li>In generated SQL → land in <code>SELECT</code> <em>and</em> <code>GROUP BY</code>.</li>
+          <li>Example: <code>orders.created_month</code>, <code>users.region</code>, <code>products.brand</code>.</li>
+        </ul>
+      </div>
+      <div class="col mea">
+        <h4><span class="dot" style="background:var(--pink);"></span> Measures</h4>
+        <p style="margin-top:4px;"><em>Instructions for how to aggregate.</em> The "how much / how many" — sums, counts, averages, or transforms on other measures.</p>
+        <ul>
+          <li><strong>Aggregated.</strong> Collapse many rows into one number.</li>
+          <li>Used as the values, sliced <em>by</em> the dimensions.</li>
+          <li>In generated SQL → land in <code>SELECT</code> wrapped in an aggregate; <strong>never</strong> in <code>GROUP BY</code>. Measure filters go in <code>HAVING</code>.</li>
+          <li>Example: <code>SUM(sale_price)</code>, <code>COUNT(orders.id)</code>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:14px;">Rule of thumb: if you'd put it after "group by…" it's a dimension; if you'd put it after "sum/count/average of…" it's a measure.</p>
+  </div>
+</section>
+
+<!-- ============ SQL COMPOSITION ============ -->
+<section id="sql">
+  <div class="wrap">
+    <div class="eyebrow">Under the hood</div>
+    <h2>How the semantic layer composes your SQL</h2>
+    <p class="lead">Here's a real example. A user opens the <strong>Order Transactions</strong> topic (<code>base_view: orders</code>, joining <code>users</code> and <code>inventory_items → products</code>) and drags in three fields plus a filter. Watch where each piece lands.</p>
+
+    <div class="sqlbox">
+      <div class="panel">
+        <div class="head">What the user picked in the workbook</div>
+        <div style="padding:6px 16px 14px;">
+          <div class="fieldrow"><span class="badge b-dim">DIMENSION</span><div><strong>products.brand</strong><div class="sub">"group orders by brand"</div></div></div>
+          <div class="fieldrow"><span class="badge b-dim">DIMENSION</span><div><strong>orders.created_month</strong><div class="sub">"…and by month"</div></div></div>
+          <div class="fieldrow"><span class="badge b-mea">MEASURE</span><div><strong>orders.total_sale_price</strong><div class="sub">SUM(sale_price) — "the number I want"</div></div></div>
+          <div class="fieldrow"><span class="badge b-mea">MEASURE</span><div><strong>orders.count</strong><div class="sub">COUNT(*) — order volume</div></div></div>
+          <div class="fieldrow"><span class="badge b-base">BASE + JOINS</span><div><strong>orders</strong> ← FROM<div class="sub">users, inventory_items, products joined per the topic's join tree</div></div></div>
+          <div class="fieldrow"><span class="badge b-dim">FILTER</span><div><strong>users.region = 'West'</strong><div class="sub">row filter → WHERE</div></div></div>
+          <div class="fieldrow"><span class="badge b-mea">FILTER</span><div><strong>total_sale_price ≥ 1000</strong><div class="sub">measure filter → HAVING</div></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="head">The SQL Omni generates (hover the highlights)</div>
+<pre class="code">SELECT
+  <span class="tk tk-join" data-k="join">products.brand</span>,                      <span class="cm">-- dimension</span>
+  <span class="tk tk-dim" data-k="dim">DATE_TRUNC('month', orders.created_at)</span>, <span class="cm">-- dimension</span>
+  <span class="tk tk-mea" data-k="mea">SUM(orders.sale_price)</span>,             <span class="cm">-- measure</span>
+  <span class="tk tk-mea" data-k="mea">COUNT(orders.id)</span>                   <span class="cm">-- measure</span>
+<span class="tk tk-base" data-k="base">FROM orders</span>                            <span class="cm">-- base_view</span>
+  <span class="tk tk-join" data-k="join">LEFT JOIN users
+    ON orders.user_id = users.id</span>
+  <span class="tk tk-join" data-k="join">LEFT JOIN inventory_items
+    ON orders.item_id = inventory_items.id</span>
+  <span class="tk tk-join" data-k="join">LEFT JOIN products
+    ON inventory_items.product_id = products.id</span>
+WHERE
+  <span class="tk tk-dim" data-k="dim">users.region = 'West'</span>          <span class="cm">-- row filter</span>
+<span class="tk tk-dim" data-k="dim">GROUP BY 1, 2</span>                         <span class="cm">-- every dimension</span>
+HAVING
+  <span class="tk tk-mea" data-k="mea">SUM(orders.sale_price) >= 1000</span>  <span class="cm">-- measure filter</span></pre>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--yellow);"></i> base_view → FROM</span>
+      <span><i style="background:var(--blue);"></i> dimensions → SELECT + GROUP BY + WHERE</span>
+      <span><i style="background:var(--pink);"></i> measures → aggregated SELECT + HAVING</span>
+      <span><i style="background:var(--orange);"></i> joins → JOIN (from the topic's join tree)</span>
+    </div>
+
+    <div class="grid g3" style="margin-top:26px;">
+      <div class="card"><h4>FROM = base_view</h4><p>The topic's <code>base_view</code> is always the anchor of the <code>FROM</code> clause. Everything else hangs off it.</p></div>
+      <div class="card"><h4>Dimensions drive GROUP BY</h4><p>Every selected dimension is added to <code>GROUP BY</code>. Add a dimension → the grain of the result changes.</p></div>
+      <div class="card"><h4>Measures aggregate, never group</h4><p>Measures are wrapped in aggregates (Omni uses helpers like <code>OMNI_SUM()</code> internally) and filtered via <code>HAVING</code>, not <code>WHERE</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRAIN (INTERACTIVE) ============ -->
+<section id="grain">
+  <div class="wrap">
+    <div class="eyebrow">The decision that defines everything</div>
+    <h2>Setting the grain with <code>base_view</code></h2>
+    <p class="lead">The <code>base_view</code> is the single most consequential choice in a topic. It sets the <strong>grain</strong> — what one row of the result represents — and the grain decides which analyses are even <em>possible</em>. Same three tables, three different base views, three completely different topics.</p>
+
+    <p class="sub">Pick a base view and watch the FROM clause, the meaning of a row, and the available analysis all change:</p>
+
+    <div class="grainpick" id="grainpick">
+      <button class="gbtn active" data-g="orders">
+        <div class="gb-base">base_view: orders</div>
+        <div class="gb-name">Order Transactions</div>
+        <div class="gb-row">one row per order line</div>
+      </button>
+      <button class="gbtn" data-g="customers">
+        <div class="gb-base">base_view: users</div>
+        <div class="gb-name">Customers</div>
+        <div class="gb-row">one row per customer</div>
+      </button>
+      <button class="gbtn" data-g="products">
+        <div class="gb-base">base_view: products</div>
+        <div class="gb-name">Product Catalog</div>
+        <div class="gb-row">one row per product</div>
+      </button>
+    </div>
+
+    <div class="grainout">
+      <div class="grainsql">
+        <div class="head">The SQL skeleton this base produces</div>
+        <pre id="grain-sql"></pre>
+      </div>
+      <div class="graininfo">
+        <div class="head">What this grain means</div>
+        <div class="body">
+          <div class="grain-grain" id="grain-grain"></div>
+          <div class="grain-count" id="grain-count"></div>
+          <div class="glist">
+            <div class="glabel good">▸ GREAT FOR</div>
+            <ul id="grain-good"></ul>
+          </div>
+          <div class="glist">
+            <div class="glabel bad">▸ AWKWARD / WRONG WITHOUT CHANGING THE BASE</div>
+            <ul id="grain-bad"></ul>
+          </div>
+          <div class="survives" id="grain-survives"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Why the same join can give different answers.</strong>
+      <p>A <code>LEFT JOIN</code> keeps every row of the <em>base</em> view, matched or not. Base on <code>orders</code> and you see <strong>all orders</strong> — but products that were never ordered vanish. Base on <code>products</code> and you see <strong>all products</strong> — including ones with zero sales, which is exactly what you need for "what isn't selling?" The join tree barely changes; the base view flips the question.</p>
+    </div>
+    <div class="callout warn">
+      <strong>Practical rule:</strong>
+      <p>Start from the <em>question</em>, not the table. "How much did we sell?" → base on the transaction. "How many customers churned?" → base on the customer. "Which products have no sales?" → base on the product. If one topic needs two grains, that's usually your signal to build two topics.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOINS / FAN OUT ============ -->
+<section id="joins">
+  <div class="wrap">
+    <div class="eyebrow">The part that bites people</div>
+    <h2>Join logic &amp; what to watch for</h2>
+    <p class="lead">Joins are defined centrally in <strong>relationship files</strong> so they're reused across topics. A topic's <code>joins:</code> tree just picks which of those relationships to traverse. Three parameters do the heavy lifting.</p>
+
+    <table class="t">
+      <tr><th>Parameter</th><th>What it does</th><th>What to watch for</th></tr>
+      <tr><td><code>join_type</code></td><td>The SQL operation. Almost always <code>always_left</code> — keeps every row of the base view.</td><td>Inner joins silently drop base rows. Use them rarely and deliberately.</td></tr>
+      <tr><td><code>relationship_type</code></td><td><code>one_to_one</code>, <code>many_to_one</code>, <code>one_to_many</code>, <code>many_to_many</code> — the cardinality between the two views.</td><td>Get this right or your sums/counts will be wrong. It's how Omni knows whether a join fans out.</td></tr>
+      <tr><td><code>on_sql</code></td><td>The join condition: <code>${orders.item_id} = ${inventory.id}</code>. Any SQL logic is allowed.</td><td>Multi-column / conditional joins go here.</td></tr>
+    </table>
+
+    <h3 style="margin-top:36px;">Fan-out — the #1 thing to look out for</h3>
+    <div class="grid g2" style="margin-top:14px;">
+      <div class="card">
+        <span class="pill">THE TRAP</span>
+        <h4 style="margin-top:12px;">A join can duplicate your rows</h4>
+        <p>Join one customer to their 5 orders and that customer's row repeats 5 times. Naively <code>SUM</code> a customer-level value and you've quintupled it. This is "fan-out," and it's where untrustworthy dashboards come from.</p>
+      </div>
+      <div class="card">
+        <span class="pill" style="background:rgba(128,197,1,.18);color:var(--success);">THE FIX</span>
+        <h4 style="margin-top:12px;">Symmetric aggregates + primary keys</h4>
+        <p>When <code>relationship_type</code> signals fan-out, Omni automatically applies <strong>symmetric aggregates</strong> to de-duplicate before aggregating — so totals stay correct. This requires a <strong>primary key</strong> on the fanned-out view. Missing PK → Omni throws a "fan-out without PK" error rather than returning a wrong number.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Join transitivity changes what you can see.</strong>
+      <p>Indentation in the join tree is meaningful — children join <em>through</em> their parent. And your <code>base_view</code> sets the grain: a topic based on <code>orders</code> shows <em>all orders</em> (even ones with no matching product); flip the base to <code>products</code> and you'll see <em>all products</em> (even ones never ordered). Same tables, different answer. Pick the base view that matches the question.</p>
+    </div>
+    <div class="callout warn">
+      <strong>Quick fan-out checklist:</strong>
+      <p>① Every joined view has a <code>primary_key</code>. ② <code>relationship_type</code> reflects reality, not convenience. ③ Default to <code>always_left</code>. ④ Sanity-check a known total after adding any one-to-many join.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEST PRACTICES ============ -->
+<section id="bp">
+  <div class="wrap">
+    <div class="eyebrow">Best practices</div>
+    <h2>Where should logic live: view file vs. topic?</h2>
+    <p class="lead">This is the question that separates a maintainable model from a pile of copy-pasted definitions. The principle is simple: <strong>shared logic goes down in the view, use-case curation goes up in the topic.</strong></p>
+
+    <div class="callout navy">
+      <strong>The rule:</strong>
+      <p>Define a measure or dimension <em>once</em> in the <strong>view file</strong> and it's automatically available to every topic that includes that view — define once, reuse everywhere. Only push logic into a <strong>topic file</strong> when it's specific to that one use case. Remember: topic-level definitions <em>supersede</em> the view, so use that power surgically, not as your default.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-pane="p1">✅ Shared logic → view file</button>
+      <button class="tab" data-pane="p2">✅ Use-case curation → topic file</button>
+      <button class="tab" data-pane="p3">⚠️ The anti-pattern</button>
+    </div>
+
+    <div class="tabpane active" id="p1">
+      <p class="sub">"Total revenue" means the same thing everywhere. Define it in the view so Sales, Finance, and Blobby all use the identical definition.</p>
+<pre class="yaml"><span class="cm"># orders.view  — the source of truth, reused by every topic</span>
+<span class="k">dimensions</span>:
+  <span class="k">created_month</span>:
+    <span class="k">sql</span>: <span class="v">${created_at}</span>
+    <span class="k">timeframes</span>: <span class="v">[ date, month, fiscal_quarter ]</span>
+
+<span class="k">measures</span>:
+  <span class="k">total_sale_price</span>:
+    <span class="k">sql</span>: <span class="v">${sale_price}</span>
+    <span class="k">aggregate_type</span>: <span class="v">sum</span>
+    <span class="k">format</span>: <span class="v">usd</span>
+  <span class="k">count</span>:
+    <span class="k">aggregate_type</span>: <span class="v">count</span></pre>
+    </div>
+
+    <div class="tabpane" id="p2">
+      <p class="sub">Curation that only makes sense for <em>this</em> audience — the base view, a default filter to hide noise, friendly labels, and AI context — lives in the topic.</p>
+<pre class="yaml"><span class="cm"># Orders Limited.topic  — curation only, no reusable logic</span>
+<span class="k">base_view</span>: <span class="v">orders</span>
+<span class="k">label</span>: <span class="v">Order Transactions</span>
+<span class="k">description</span>: <span class="v">Detail on historical customer purchases</span>
+
+<span class="k">joins</span>:
+  <span class="k">users</span>: {}
+  <span class="k">inventory_items</span>:
+    <span class="k">products</span>: {}
+
+<span class="cm"># constraint that always applies for this audience</span>
+<span class="k">default_filters</span>:
+  <span class="k">orders.status</span>:
+    <span class="k">not</span>: <span class="v">[ Returned, Cancelled ]</span>
+
+<span class="k">ai_context</span>: <span class="v">|</span>
+  <span class="v">This topic covers completed customer orders.
+  "Revenue" = total_sale_price. Default grain is monthly.</span></pre>
+    </div>
+
+    <div class="tabpane" id="p3">
+      <p class="sub">Don't redefine the same measure inside three different topics. The moment the business changes the definition, you're editing it in three places — and they'll drift.</p>
+<pre class="yaml"><span class="cm"># ❌ DON'T: same logic copy-pasted into every topic</span>
+<span class="cm"># sales.topic</span>
+<span class="k">measures</span>:
+  <span class="k">total_sale_price</span>:
+    <span class="k">sql</span>: <span class="v">${sale_price}</span>
+    <span class="k">aggregate_type</span>: <span class="v">sum</span>
+
+<span class="cm"># finance.topic  — duplicated definition, will drift</span>
+<span class="k">measures</span>:
+  <span class="k">total_sale_price</span>:
+    <span class="k">sql</span>: <span class="v">${sale_price}</span>
+    <span class="k">aggregate_type</span>: <span class="v">sum</span>
+
+<span class="cm"># ✅ Instead: define it once in orders.view (see first tab)
+# and just include the view in both topics.</span></pre>
+    </div>
+
+    <h3 style="margin-top:40px;">Best-practices checklist</h3>
+    <ul class="clean">
+      <li><strong>Scope tight.</strong> One foundational object, constraint, or audience per topic. If none differ, don't make a new topic.</li>
+      <li><strong>Shared logic lives in views &amp; relationships.</strong> Define measures, dimensions, and joins once; let topics inherit them.</li>
+      <li><strong>Topic files hold only curation</strong> — base_view, chosen joins, default_filters, labels, descriptions, AI context.</li>
+      <li><strong>Mind the grain.</strong> Choose the <code>base_view</code> that matches the question; remember transitivity changes what rows you see.</li>
+      <li><strong>Guard against fan-out.</strong> Primary keys on every joined view; accurate <code>relationship_type</code>; default to <code>always_left</code>.</li>
+      <li><strong>Curate for AI.</strong> Descriptions, <code>ai_context</code>, and <code>sample_queries</code> turn a topic into something Blobby can answer reliably.</li>
+      <li><strong>Check the Diagram tab.</strong> Past ~20 tables / ~50 joins → split the topic.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="footer">
+  <div class="wrap">
+    <span class="logo" style="font-size:1.1rem;">omni<span class="bar"></span></span>
+    <p style="margin-top:14px;">Internal enablement asset · Topics deep-dive. Sources: Omni docs —
+      <a href="https://docs.omni.co/modeling/topics/index">Topics</a>,
+      <a href="https://docs.omni.co/modeling/topics/best-practices">Best Practices</a>,
+      <a href="https://docs.omni.co/modeling/topics/setup">Creating Topics</a>,
+      <a href="https://docs.omni.co/modeling/topics/examples">Examples</a>,
+      <a href="https://docs.omni.co/analyze-explore/sql/generation">SQL Generation</a> &amp;
+      <a href="https://docs.omni.co/analyze-explore/sql/symmetric-aggregates">Symmetric Aggregates</a>.</p>
+  </div>
+</div>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById(t.dataset.pane).classList.add('active');
+    });
+  });
+  // SQL token hover linking
+  var toks=document.querySelectorAll('.tk');
+  toks.forEach(function(tk){
+    tk.addEventListener('mouseenter',function(){
+      var k=tk.dataset.k;
+      toks.forEach(function(o){ if(o.dataset.k!==k){o.style.opacity=.28;} });
+    });
+    tk.addEventListener('mouseleave',function(){
+      toks.forEach(function(o){ o.style.opacity=1; });
+    });
+  });
+
+  // ---- Grain interactive ----
+  var GRAIN={
+    orders:{
+      grain:"One row per order line",
+      count:"<b>COUNT(*)</b> counts <b>orders</b> — your order volume.",
+      sql:"<span class='hl'>FROM orders</span>            <span class='cm'>-- base = the transaction</span>\n  LEFT JOIN users\n    ON orders.user_id = users.id\n  LEFT JOIN inventory_items\n    ON orders.item_id = inventory_items.id\n  LEFT JOIN products\n    ON inventory_items.product_id\n       = products.id\n<span class='cm'>-- grain: one row per order</span>",
+      good:["Revenue, AOV, units sold over time","Sales by product, brand, or region","\"How much did we sell last month?\"","Order-level funnels and trends"],
+      bad:["Counting customers (a customer with 5 orders is counted 5×)","\"Products that never sold\" — unsold products aren't here","Per-customer averages without symmetric aggregates"],
+      survives:"Rows that survive: <b>every order</b> — even orders whose product or user lookup is missing. Products never ordered do <b>not</b> appear."
+    },
+    customers:{
+      grain:"One row per customer",
+      count:"<b>COUNT(*)</b> counts <b>customers</b> — not orders.",
+      sql:"<span class='hl'>FROM users</span>             <span class='cm'>-- base = the customer</span>\n  LEFT JOIN orders\n    ON users.id = orders.user_id\n  LEFT JOIN inventory_items\n    ON orders.item_id = inventory_items.id\n<span class='cm'>-- grain: one row per customer</span>\n<span class='cm'>-- orders fan out -> symmetric aggregates</span>",
+      good:["Customer counts, churn, retention, LTV","\"How many customers bought >1 time?\"","Segmenting customers by region or signup cohort","Customers with zero orders (still present!)"],
+      bad:["Naive SUM of order revenue double-counts unless Omni's symmetric aggregates kick in (needs PK on orders)","Per-order detail — each row is a whole customer, not a line item"],
+      survives:"Rows that survive: <b>every customer</b> — including those who never ordered (great for \"who hasn't bought?\"). Orders fan out, so a customer with 5 orders repeats 5× before aggregation."
+    },
+    products:{
+      grain:"One row per product",
+      count:"<b>COUNT(*)</b> counts <b>products</b> in the catalog.",
+      sql:"<span class='hl'>FROM products</span>          <span class='cm'>-- base = the product</span>\n  LEFT JOIN inventory_items\n    ON products.id\n       = inventory_items.product_id\n  LEFT JOIN orders\n    ON inventory_items.id\n       = orders.item_id\n<span class='cm'>-- grain: one row per product</span>",
+      good:["Catalog coverage and assortment analysis","\"Which products have zero sales?\" (they're all here)","Sell-through and inventory by product","Ranking products by revenue or units"],
+      bad:["Counting orders or customers directly (they fan out under each product)","Time-series of total revenue — better based on orders","Customer-level metrics"],
+      survives:"Rows that survive: <b>every product</b> — including ones never sold. That's the whole point: this is the only grain that can answer \"what isn't selling?\""
+    }
+  };
+  function setGrain(g){
+    var d=GRAIN[g];
+    document.getElementById('grain-sql').innerHTML=d.sql;
+    document.getElementById('grain-grain').textContent=d.grain;
+    document.getElementById('grain-count').innerHTML=d.count;
+    document.getElementById('grain-good').innerHTML=d.good.map(x=>'<li>'+x+'</li>').join('');
+    document.getElementById('grain-bad').innerHTML=d.bad.map(x=>'<li>'+x+'</li>').join('');
+    document.getElementById('grain-survives').innerHTML=d.survives;
+  }
+  document.querySelectorAll('#grainpick .gbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#grainpick .gbtn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      setGrain(b.dataset.g);
+    });
+  });
+  setGrain('orders');
+</script>
+</body>
+</html>
