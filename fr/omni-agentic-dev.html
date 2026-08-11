@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omni Agentic Dev : dbt + Omni de bout en bout — Guide visuel</title>
+<meta name="description" content="Comment un seul harnais agentique — armé de dbt-skills et d'omni-skills — mène un changement de données depuis les tables brutes du warehouse jusqu'à un dashboard Omni testé, gouverné et livré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF5789; --pink-cta:#FF4994; --navy:#272D6D; --blue:#00A1FF;
+    --purple:#4D59E2; --yellow:#E8BF43;
+    --ink:#070808; --ink2:#3F4755; --muted:#6F7780;
+    --white:#fff; --bg:#FAFAFA; --surface:#F5F7F9; --pinktint:#FFF0F4;
+    --success:#178250; --warning:#FFBE15; --error:#E43030;
+    --line:rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--ink2);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Mulish',sans-serif;color:var(--ink);margin:0;}
+  p{margin:0 0 1em;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);padding:1px 6px;border-radius:6px;font-size:0.88em;color:var(--navy);}
+  a{color:var(--pink-cta);}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  section{padding:64px 0;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'Inter';font-weight:600;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--pink);margin-bottom:10px;}
+
+  /* ---------- Header ---------- */
+  header.hero{background:var(--pink);color:#fff;padding:34px 0 64px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .logo{font-family:'Mulish';font-weight:800;font-size:1.5rem;color:#fff;display:inline-block;position:relative;letter-spacing:-0.02em;}
+  .logo::after{content:"";display:block;height:4px;width:100%;background:#fff;border-radius:2px;margin-top:2px;}
+  .lang{display:flex;gap:4px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);padding:4px;border-radius:999px;}
+  .lang a{color:#fff;font-weight:600;font-size:0.82rem;padding:5px 14px;border-radius:999px;transition:background .15s;text-decoration:none;}
+  .lang a.active{background:#fff;color:var(--pink);}
+  .lang a:not(.active):hover{background:rgba(255,255,255,0.22);}
+  header.hero h1{color:#fff;font-size:2.9rem;font-weight:800;line-height:1.1;margin:34px 0 14px;letter-spacing:-0.02em;}
+  header.hero p{color:#fff;font-size:1.18rem;max-width:760px;opacity:0.96;margin-bottom:0;}
+  .hero-pill{display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);color:#fff;font-weight:600;font-size:0.8rem;padding:6px 14px;border-radius:999px;margin-top:26px;}
+
+  /* ---------- TOC ---------- */
+  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .toc a{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);color:#fff;text-decoration:none;font-size:0.82rem;font-weight:500;padding:7px 13px;border-radius:999px;transition:background .15s;}
+  .toc a:hover{background:rgba(255,255,255,0.3);}
+
+  h2.section-title{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.01em;}
+  .lead{font-size:1.1rem;color:var(--ink2);max-width:780px;margin-bottom:28px;}
+
+  /* ---------- Cards ---------- */
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;}
+  .grid{display:grid;gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr;}}
+  .card h3{font-size:1.15rem;margin-bottom:6px;}
+  .card .ic{font-size:1.4rem;}
+  .top-accent{border-top:4px solid var(--pink);}
+  .top-accent.dbt{border-top-color:var(--navy);}
+  .top-accent.omni{border-top-color:var(--pink);}
+
+  /* callout */
+  .callout{background:var(--pinktint);border-left:6px solid var(--pink);border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0;}
+  .callout strong{color:var(--ink);}
+  .callout.navy{background:#eef0fb;border-left-color:var(--purple);}
+  .callout.warn{background:#FFF7E6;border-left-color:var(--warning);}
+
+  /* ---------- Harness diagram ---------- */
+  .harness{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:0;align-items:stretch;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(39,45,109,0.06);}
+  @media(max-width:820px){.harness{grid-template-columns:1fr;}}
+  .hcol{padding:26px 22px;}
+  .hcol.skills{background:var(--surface);}
+  .hcol.dbt-side{border-right:1px solid var(--line);}
+  .hcol.omni-side{border-left:1px solid var(--line);}
+  @media(max-width:820px){.hcol.dbt-side{border-right:0;border-bottom:1px solid var(--line);} .hcol.omni-side{border-left:0;border-top:1px solid var(--line);}}
+  .hcol h4{font-family:'Mulish';font-weight:800;font-size:0.95rem;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .hcol.dbt-side h4{color:var(--navy);}
+  .hcol.omni-side h4{color:var(--pink-cta);}
+  .skillchip{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:0.8rem;color:var(--ink2);margin-bottom:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  .hcol.dbt-side .skillchip{border-left:3px solid var(--navy);}
+  .hcol.omni-side .skillchip{border-left:3px solid var(--pink);}
+  .hcol.core{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#272D6D,#1b2050);color:#fff;position:relative;}
+  .hcol.core .agenttag{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);padding:5px 12px;border-radius:999px;margin-bottom:14px;}
+  .hcol.core h3{color:#fff;font-size:1.3rem;margin-bottom:10px;}
+  .hcol.core p{color:rgba(255,255,255,0.85);font-size:0.88rem;max-width:230px;margin:0 auto;}
+  .hcol.core .arrows{display:flex;justify-content:space-between;width:100%;margin-top:18px;color:var(--pink);font-size:1.4rem;font-weight:700;padding:0 6px;}
+
+  /* ---------- Flow ---------- */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin-top:10px;}
+  @media(max-width:820px){.flow{grid-template-columns:1fr;}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;position:relative;text-align:center;}
+  .step .num{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-family:'Mulish';font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:0.95rem;}
+  .step.dbt .num{background:var(--navy);}
+  .step h4{font-size:0.98rem;margin-bottom:5px;}
+  .step p{font-size:0.82rem;color:var(--muted);margin:0;}
+  .step .who{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:8px;background:var(--pinktint);color:var(--pink-cta);}
+  .step.dbt .who{background:#eef0fb;color:var(--navy);}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:1.6rem;font-weight:700;}
+  .flowrow{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;}
+  .flowrow .step{flex:1;min-width:170px;}
+
+  /* ---------- skill inventory table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  th{background:var(--pink);color:#fff;text-align:left;padding:12px 16px;font-family:'Mulish';font-weight:700;font-size:0.85rem;}
+  th.navy-th{background:var(--navy);}
+  td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:var(--surface);}
+  td code{background:#eef0fb;}
+
+  /* ---------- best practices ---------- */
+  .bp{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);}
+  .bp:last-child{border-bottom:0;}
+  .bp .k{flex:0 0 34px;height:34px;border-radius:9px;background:var(--pinktint);color:var(--pink);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+  .bp .t b{color:var(--ink);font-family:'Mulish';}
+
+  /* gotchas */
+  .gotchas{background:#fff;border:1px solid var(--line);border-radius:12px;border-top:4px solid var(--error);}
+  .got{display:flex;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);}
+  .got:last-child{border-bottom:0;}
+  .got .warnic{flex:0 0 28px;font-size:1.3rem;}
+  .got b{color:var(--ink);font-family:'Mulish';}
+
+  footer{padding:40px 0 60px;color:var(--muted);font-size:0.85rem;}
+  .src{font-size:0.82rem;color:var(--muted);}
+  .src a{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="logo">omni</span>
+      <nav class="lang" aria-label="Langue">
+        <a href="../omni-agentic-dev.html">EN</a>
+        <a href="omni-agentic-dev.html" class="active">FR</a>
+      </nav>
+    </div>
+    <h1>Omni Agentic Dev : dbt + Omni, de bout en bout</h1>
+    <p>Un seul harnais agentique, deux boîtes à outils. Comment <code>dbt-skills</code> et <code>omni-skills</code> permettent à un agent de développement de mener un changement de données depuis les tables brutes du warehouse jusqu'à un dashboard Omni testé et gouverné — sans jamais quitter le terminal.</p>
+    <div class="hero-pill">Le même pattern qu'Omni a déjà validé avec Snowflake Cortex Code — une couche plus haut, avec dbt</div>
+    <nav class="toc">
+      <a href="#bigidea">L'idée de base</a>
+      <a href="#harness">Le harnais</a>
+      <a href="#flow">La boucle de bout en bout</a>
+      <a href="#skills">Inventaire des skills</a>
+      <a href="#best">Bonnes pratiques</a>
+      <a href="#gotchas">Pièges &amp; limites</a>
+    </nav>
+  </div>
+</header>
+
+<!-- BIG IDEA -->
+<section id="bigidea">
+  <div class="wrap">
+    <div class="eyebrow">Pour commencer</div>
+    <h2 class="section-title">Deux outils, une boucle, un agent</h2>
+    <p class="lead">dbt possède la couche de transformation : les tables brutes deviennent des modèles testés, documentés, et des métriques. Omni possède la couche semantic + BI : ces modèles deviennent des Topics gouvernés, des dashboards, des embeds. Historiquement, passer de l'un à l'autre impliquait de changer d'outil, de contexte, de modèle mental. Un harnais agentique fait disparaître cette couture — un seul agent de développement, équipé de skills pour les deux côtés, pilote toute la boucle.</p>
+    <div class="grid g3">
+      <div class="card top-accent dbt">
+        <div class="ic">🛠️</div>
+        <h3>dbt-skills pilote la transformation</h3>
+        <p>Construire, tester et documenter les modèles ; définir les métriques dans le dbt Semantic Layer ; garder la CI rapide grâce aux runs state-aware ; gérer les changements cassants à travers dbt Mesh.</p>
+      </div>
+      <div class="card top-accent omni">
+        <div class="ic">📊</div>
+        <h3>omni-skills pilote la couche BI</h3>
+        <p>Modéliser la couche sémantique, construire et livrer des dashboards, ajuster la précision de l'IA, embarquer du contenu, et administrer les accès — tout ça sur les tables que dbt vient de construire.</p>
+      </div>
+      <div class="card top-accent">
+        <div class="ic">🤖</div>
+        <h3>Le harnais referme la boucle</h3>
+        <p>L'agent ne demande pas à un humain de faire le lien entre les outils. Il lance un build dbt, observe le schéma arriver, le modélise dans Omni, et livre le dashboard — une seule session continue.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>La phrase à retenir pour un call :</strong> « dbt-skills et omni-skills sont deux boîtes à outils pour le même agent — l'agent parcourt tout le chemin d'une table brute jusqu'à un dashboard livré, testé et gouverné, sans qu'un humain fasse le relais de contexte entre dbt et Omni. »
+    </div>
+  </div>
+</section>
+
+<!-- THE HARNESS -->
+<section id="harness">
+  <div class="wrap">
+    <div class="eyebrow">Architecture</div>
+    <h2 class="section-title">Le harnais : un agent, des skills des deux côtés</h2>
+    <p class="lead">Le harnais est un agent de développement généraliste (par ex. Claude Code) — il n'a aucune opinion intégrée sur dbt ou Omni. Les skills sont ce qui lui enseigne les workflows, les conventions CLI et les garde-fous de chaque outil. Dans une session de bout en bout, l'agent tend la main à gauche vers dbt-skills et à droite vers omni-skills, dans l'ordre que la tâche exige.</p>
+
+    <div class="harness">
+      <div class="hcol skills dbt-side">
+        <h4>🛠️ dbt-skills</h4>
+        <span class="skillchip">using-dbt-for-analytics-engineering</span>
+        <span class="skillchip">building-dbt-semantic-layer</span>
+        <span class="skillchip">adding-dbt-unit-test</span>
+        <span class="skillchip">running-dbt-commands</span>
+        <span class="skillchip">using-dbt-state</span>
+        <span class="skillchip">working-with-dbt-mesh</span>
+        <span class="skillchip">fetching-dbt-docs</span>
+        <span class="skillchip">troubleshooting-dbt-job-errors</span>
+      </div>
+      <div class="hcol core">
+        <span class="agenttag">Harnais agentique</span>
+        <h3>Agent de développement</h3>
+        <p>Porte le plan, choisit le skill adapté à chaque étape, et transporte l'état (branches, schémas, IDs) entre les deux outils dans une même session.</p>
+        <div class="arrows"><span>←</span><span>→</span></div>
+      </div>
+      <div class="hcol skills omni-side">
+        <h4>📊 omni-skills</h4>
+        <span class="skillchip">omni-model-builder</span>
+        <span class="skillchip">omni-content-builder</span>
+        <span class="skillchip">omni-model-explorer</span>
+        <span class="skillchip">omni-content-explorer</span>
+        <span class="skillchip">omni-query</span>
+        <span class="skillchip">omni-ai-optimizer</span>
+        <span class="skillchip">omni-embed</span>
+        <span class="skillchip">omni-admin</span>
+      </div>
+    </div>
+
+    <div class="callout navy">
+      <strong>Pourquoi c'est important :</strong> ce sont les skills, pas l'agent, qui encodent les garde-fous — brancher avant de modéliser, valider avant de merger, tester avant de livrer. Changer de harnais (un nouvel agent, un nouveau CLI) ne demande pas de tout réapprendre sur les deux outils, parce que la connaissance du workflow vit dans le skill, pas dans le modèle.
+    </div>
+  </div>
+</section>
+
+<!-- END TO END FLOW -->
+<section id="flow">
+  <div class="wrap">
+    <div class="eyebrow">De bout en bout</div>
+    <h2 class="section-title">La boucle de développement</h2>
+    <p class="lead">Une seule session, en alternant les côtés. Étapes pilotées par dbt en marine, étapes pilotées par Omni en rose — l'agent fait le relais entre les deux sans qu'un humain transmette le contexte.</p>
+
+    <div class="flowrow">
+      <div class="step dbt"><div class="who">dbt</div><h4>1 · Construire &amp; tester</h4><p>Modéliser les tables brutes avec <code>ref()</code>/<code>source()</code>, ajouter des unit tests, lancer <code>dbt build</code>.</p></div>
+      <div class="arrow">→</div>
+      <div class="step dbt"><div class="who">dbt</div><h4>2 · Définir les métriques</h4><p>Déclarer les semantic models &amp; métriques dans le dbt Semantic Layer pour qu'une métrique n'ait qu'une seule définition.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="who">omni</div><h4>3 · Rafraîchir le schéma</h4><p>Omni récupère les tables nouvelles ou modifiées que le run dbt vient de matérialiser.</p></div>
+    </div>
+    <div class="flowrow" style="margin-top:14px;">
+      <div class="step"><div class="who">omni</div><h4>4 · Modéliser dans une branche</h4><p>Refléter les métriques dbt dans des Topics Omni — joins, measures, labels — isolé de la production.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="who">omni</div><h4>5 · Construire &amp; livrer</h4><p>Générer le dashboard, ajuster le contexte IA pour que Blobby réponde sur la même métrique, embarquer si besoin.</p></div>
+      <div class="arrow">→</div>
+      <div class="step dbt"><div class="who">dbt</div><h4>6 · Le changement remonte en amont</h4><p>Le prochain changement de source revient à l'étape 1 — dbt Mesh signale qui, en aval (y compris Omni), est affecté.</p></div>
+    </div>
+
+    <div class="callout">
+      <strong>D'où vient ce pattern :</strong> Omni a déjà validé cette boucle directement avec Snowflake — <a href="https://omni.co/blog/omni-skills-for-cortex-code" target="_blank" rel="noopener">Omni Skills for Cortex Code</a> permet au CLI agentique de Snowflake de repousser les Topics Omni sous forme de Snowflake Semantic Views, refermant la boucle avec Cortex Analyst. Le harnais dbt applique la même idée une couche plus haut : dbt est la source de vérité pour la transformation et les métriques, Omni est la surface sémantique + BI, et un seul agent pilote les deux.
+    </div>
+  </div>
+</section>
+
+<!-- SKILL INVENTORY -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Le contenu de chaque boîte à outils</div>
+    <h2 class="section-title">Inventaire des skills</h2>
+    <p class="lead">Chaque skill est cadré sur un seul workflow, pour que l'agent ne charge que ce dont une étape a besoin, plutôt qu'un unique prompt monolithique « tout savoir ».</p>
+
+    <div class="grid g2">
+      <table>
+        <tr><th class="navy-th">dbt-skill</th><th class="navy-th">Fait quoi</th></tr>
+        <tr><td><code>using-dbt-for-analytics-engineering</code></td><td>Construit/modifie les modèles, écrit du SQL avec <code>ref()</code>/<code>source()</code>, ajoute des tests, valide avec <code>dbt show</code>.</td></tr>
+        <tr><td><code>building-dbt-semantic-layer</code></td><td>Semantic models, métriques, dimensions, entités, measures, time spines via MetricFlow.</td></tr>
+        <tr><td><code>adding-dbt-unit-test</code></td><td>Unit tests qui simulent les inputs amont et vérifient les outputs attendus — du TDD pour les modèles.</td></tr>
+        <tr><td><code>running-dbt-commands</code></td><td>Formate et exécute <code>run</code> / <code>test</code> / <code>build</code> / <code>compile</code> / <code>show</code>.</td></tr>
+        <tr><td><code>using-dbt-state</code></td><td>Réutilisation state-aware — <code>state:modified</code>, déferral <code>--state</code> — debug des rebuilds inattendus.</td></tr>
+        <tr><td><code>working-with-dbt-mesh</code></td><td>Juge les changements cassants, versionne les modèles, impose des contrats entre projets/consommateurs.</td></tr>
+        <tr><td><code>fetching-dbt-docs</code></td><td>Récupère la doc dbt Cloud/Core/Semantic Layer en markdown adapté aux LLM.</td></tr>
+        <tr><td><code>troubleshooting-dbt-job-errors</code></td><td>Diagnostique les échecs de job dbt Cloud à partir des logs, de l'Admin API et de l'historique git.</td></tr>
+      </table>
+
+      <table>
+        <tr><th>omni-skill</th><th>Fait quoi</th></tr>
+        <tr><td><code>omni-model-builder</code></td><td>Views, topics, dimensions, measures, relationships en YAML via le CLI Omni.</td></tr>
+        <tr><td><code>omni-content-builder</code></td><td>Dashboards, tiles, charts, filtres, contrôles, layout — le cycle de vie du document de bout en bout.</td></tr>
+        <tr><td><code>omni-model-explorer</code></td><td>Découvre ce qui est déjà modélisé — topics, fields, relationships — avant de rien changer.</td></tr>
+        <tr><td><code>omni-content-explorer</code></td><td>Trouve, parcourt et organise les dashboards, workbooks, folders, labels existants.</td></tr>
+        <tr><td><code>omni-query</code></td><td>Exécute des requêtes et des table calculations sur la couche sémantique, y compris du SQL brut.</td></tr>
+        <tr><td><code>omni-ai-optimizer</code></td><td>Ajuste <code>ai_context</code>, <code>ai_fields</code>, sample queries pour que Blobby réponde avec précision.</td></tr>
+        <tr><td><code>omni-embed</code></td><td>Signe les URLs d'embed, les thèmes et les événements iframe pour livrer du contenu à l'externe.</td></tr>
+        <tr><td><code>omni-admin</code></td><td>Utilisateurs, groupes, permissions, schedules, connexions et rafraîchissements de schéma.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BEST PRACTICES -->
+<section id="best">
+  <div class="wrap">
+    <div class="eyebrow">À faire</div>
+    <h2 class="section-title">Bonnes pratiques</h2>
+    <div class="card">
+      <div class="bp"><div class="k">🧪</div><div class="t"><b>Faire atterrir le test dbt avant le modèle Omni.</b> Une métrique modélisée dans Omni avant que son test dbt existe hérite simplement d'une définition non vérifiée — faites tourner <code>dbt build</code> au vert d'abord.</div></div>
+      <div class="bp"><div class="k">🌿</div><div class="t"><b>Modéliser dans une branche Omni, toujours.</b> Traitez un changement de modélisation piloté par un agent comme n'importe quel autre : isolez-le, validez-le, puis mergez — même discipline qu'un éditeur humain.</div></div>
+      <div class="bp"><div class="k">🔁</div><div class="t"><b>Laisser dbt rester la seule définition d'une métrique.</b> Reflétez la logique de métrique de dbt dans le Topic Omni plutôt que de la redéfinir indépendamment, pour que les deux ne dérivent jamais l'un de l'autre.</div></div>
+      <div class="bp"><div class="k">📦</div><div class="t"><b>Garder les changements dbt et Omni dans des branches séparées</b> dans un monorepo — dbt build d'abord, et l'agent évite les conflits de merge cross-outils.</div></div>
+      <div class="bp"><div class="k">🕸️</div><div class="t"><b>Vérifier dbt Mesh avant de toucher un modèle partagé.</b> Un renommage ou un changement de type de colonne peut casser le Topic exact que l'agent est sur le point de construire — vérifiez l'impact en aval d'abord.</div></div>
+      <div class="bp"><div class="k">🎯</div><div class="t"><b>Cadrer un skill par étape.</b> Ne demandez pas à l'agent de « tout faire » en un seul prompt — séquencer via des skills individuels garde chaque étape auditable.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GOTCHAS -->
+<section id="gotchas">
+  <div class="wrap">
+    <div class="eyebrow">À lire avant de tout connecter</div>
+    <h2 class="section-title">Pièges &amp; limitations</h2>
+    <p class="lead">Les coutures qui restent visibles, même avec un harnais couvrant les deux outils.</p>
+    <div class="gotchas">
+      <div class="got"><div class="warnic">⚠️</div><div><b>Pas de sync inverse gérée vers dbt.</b> Le push d'Omni vers les Snowflake Semantic Views est documenté comme « un push ponctuel, pas une sync gérée » — la direction vers dbt n'a pas d'équivalent intégré non plus ; traitez tout retour vers dbt comme une étape manuelle et relue.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>Les joins complexes et la sécurité au niveau ligne/colonne ne se traduisent pas automatiquement.</b> Tout ce qui dépasse un join simple ou une measure basique demande une relecture humaine après la modélisation par l'agent.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>Décalage de rafraîchissement du schéma.</b> Si Omni n'a pas rafraîchi son schéma depuis le dernier <code>dbt build</code>, l'agent modélisera sur des tables obsolètes — rafraîchissez explicitement, ne présumez pas que c'est automatique.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>Les skills cadrent l'agent, ils ne le sandboxent pas.</b> Un skill enseigne le workflow, mais l'agent garde les identifiants et accès CLI qu'on lui a donnés — appliquez les mêmes contrôles d'accès que pour un humain exécutant ces mêmes commandes.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>L'ajustement du contexte IA n'est qu'un miroir partiel.</b> Le contexte IA au niveau champ configuré pour Blobby ne se répercute pas automatiquement dans la doc dbt, et inversement — mettez les deux à jour délibérément.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="src"><b>Sources :</b> Blog Omni — <a href="https://omni.co/blog/omni-skills-for-cortex-code" target="_blank" rel="noopener">Omni Skills for Cortex Code</a>; docs dbt — <a href="https://docs.getdbt.com/docs/build/semantic-models" target="_blank" rel="noopener">Semantic Layer</a>, <a href="https://docs.getdbt.com/reference/node-selection/state-comparison-caveats" target="_blank" rel="noopener">State &amp; Deferral</a>, <a href="https://docs.getdbt.com/best-practices/how-we-mesh/mesh-1-intro" target="_blank" rel="noopener">dbt Mesh</a>; docs Omni — <a href="https://docs.omni.co/" target="_blank" rel="noopener">docs.omni.co</a>.</p>
+    <p class="src">Support de formation interne · <span class="logo" style="font-size:1rem;color:var(--pink);">omni</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
