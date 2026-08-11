@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Development with Omni — Visual Explainer</title>
+<meta name="description" content="How local development works with Omni: why Omni's internal model is authoritative and git is a projection of it, the tools that let you edit YAML locally, and the branch → edit → merge loop that keeps everything in sync.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF5789; --pink-cta:#FF4994; --navy:#272D6D; --blue:#00A1FF;
+    --purple:#4D59E2; --yellow:#E8BF43;
+    --ink:#070808; --ink2:#3F4755; --muted:#6F7780;
+    --white:#fff; --bg:#FAFAFA; --surface:#F5F7F9; --pinktint:#FFF0F4;
+    --success:#178250; --warning:#FFBE15; --error:#E43030;
+    --line:rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--ink2);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Mulish',sans-serif;color:var(--ink);margin:0;}
+  p{margin:0 0 1em;}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);padding:1px 6px;border-radius:6px;font-size:0.88em;color:var(--navy);}
+  a{color:var(--pink-cta);}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  section{padding:64px 0;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:'Inter';font-weight:600;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--pink);margin-bottom:10px;}
+
+  /* ---------- Header ---------- */
+  header.hero{background:var(--blue);color:#fff;padding:34px 0 64px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .logo{font-family:'Mulish';font-weight:800;font-size:1.5rem;color:#fff;display:inline-block;position:relative;letter-spacing:-0.02em;}
+  .logo::after{content:"";display:block;height:4px;width:100%;background:#fff;border-radius:2px;margin-top:2px;}
+  .lang{display:flex;gap:4px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);padding:4px;border-radius:999px;}
+  .lang a{color:#fff;font-weight:600;font-size:0.82rem;padding:5px 14px;border-radius:999px;transition:background .15s;text-decoration:none;}
+  .lang a.active{background:#fff;color:var(--blue);}
+  .lang a:not(.active):hover{background:rgba(255,255,255,0.22);}
+  header.hero h1{color:#fff;font-size:2.9rem;font-weight:800;line-height:1.1;margin:34px 0 14px;letter-spacing:-0.02em;}
+  header.hero p{color:#fff;font-size:1.18rem;max-width:760px;opacity:0.96;margin-bottom:0;}
+  .hero-pill{display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);color:#fff;font-weight:600;font-size:0.8rem;padding:6px 14px;border-radius:999px;margin-top:26px;}
+
+  /* ---------- TOC ---------- */
+  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .toc a{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);color:#fff;text-decoration:none;font-size:0.82rem;font-weight:500;padding:7px 13px;border-radius:999px;transition:background .15s;}
+  .toc a:hover{background:rgba(255,255,255,0.3);}
+
+  h2.section-title{font-size:2rem;font-weight:800;margin-bottom:8px;letter-spacing:-0.01em;}
+  .lead{font-size:1.1rem;color:var(--ink2);max-width:780px;margin-bottom:28px;}
+
+  /* ---------- Cards ---------- */
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;}
+  .grid{display:grid;gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr;}}
+  .card h3{font-size:1.15rem;margin-bottom:6px;}
+  .card .ic{font-size:1.4rem;}
+  .top-accent{border-top:4px solid var(--blue);}
+  .top-accent.read{border-top-color:var(--purple);}
+  .top-accent.write{border-top-color:var(--pink);}
+
+  /* callout */
+  .callout{background:#E6F5FF;border-left:6px solid var(--blue);border-radius:0 10px 10px 0;padding:16px 20px;margin:22px 0;}
+  .callout strong{color:var(--ink);}
+  .callout.navy{background:#eef0fb;border-left-color:var(--purple);}
+  .callout.warn{background:#FFF7E6;border-left-color:var(--warning);}
+  .callout.pink{background:var(--pinktint);border-left-color:var(--pink);}
+
+  /* ---------- Lanes diagram ---------- */
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(39,45,109,0.06);}
+  @media(max-width:820px){.lanes{grid-template-columns:1fr;}}
+  .lcol{padding:26px 24px;}
+  .lcol.readlane{background:var(--surface);border-right:1px solid var(--line);}
+  @media(max-width:820px){.lcol.readlane{border-right:0;border-bottom:1px solid var(--line);}}
+  .lcol h4{font-family:'Mulish';font-weight:800;font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+  .lcol.readlane h4{color:var(--purple);}
+  .lcol.writelane h4{color:var(--pink-cta);}
+  .lcol .tag{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:10px;background:#eef0fb;color:var(--purple);}
+  .lcol.writelane .tag{background:var(--pinktint);color:var(--pink-cta);}
+  .lcol ul{margin:12px 0 0;padding-left:20px;}
+  .lcol li{margin-bottom:8px;font-size:0.92rem;}
+
+  /* ---------- Flow ---------- */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;margin-top:10px;}
+  @media(max-width:820px){.flow{grid-template-columns:1fr;}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;position:relative;text-align:center;}
+  .step .num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-family:'Mulish';font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:0.95rem;}
+  .step.merge .num{background:var(--pink);}
+  .step h4{font-size:0.98rem;margin-bottom:5px;}
+  .step p{font-size:0.82rem;color:var(--muted);margin:0;}
+  .step .who{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:8px;background:#E6F5FF;color:var(--blue);}
+  .step.merge .who{background:var(--pinktint);color:var(--pink-cta);}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:1.6rem;font-weight:700;}
+  .flowrow{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;}
+  .flowrow .step{flex:1;min-width:170px;}
+
+  /* ---------- tool table ---------- */
+  table{width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  th{background:var(--blue);color:#fff;text-align:left;padding:12px 16px;font-family:'Mulish';font-weight:700;font-size:0.85rem;}
+  td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:var(--surface);}
+  td code{background:#eef0fb;}
+
+  /* ---------- best practices ---------- */
+  .bp{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);}
+  .bp:last-child{border-bottom:0;}
+  .bp .k{flex:0 0 34px;height:34px;border-radius:9px;background:#E6F5FF;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+  .bp .t b{color:var(--ink);font-family:'Mulish';}
+
+  /* gotchas */
+  .gotchas{background:#fff;border:1px solid var(--line);border-radius:12px;border-top:4px solid var(--error);}
+  .got{display:flex;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);}
+  .got:last-child{border-bottom:0;}
+  .got .warnic{flex:0 0 28px;font-size:1.3rem;}
+  .got b{color:var(--ink);font-family:'Mulish';}
+
+  footer{padding:40px 0 60px;color:var(--muted);font-size:0.85rem;}
+  .src{font-size:0.82rem;color:var(--muted);}
+  .src a{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="logo">omni</span>
+      <nav class="lang" aria-label="Language">
+        <a href="omni-local-dev-explainer.html" class="active">EN</a>
+        <a href="fr/omni-local-dev-explainer.html">FR</a>
+      </nav>
+    </div>
+    <h1>Local Development with Omni</h1>
+    <p>Omni's model lives inside Omni, not in your git repo. Here's the mental model for editing it locally — with your own editor, a terminal, or an agent like Claude — without fighting the sync, or losing changes to it.</p>
+    <div class="hero-pill">The one thing to remember: Omni is authoritative, git is a projection</div>
+    <nav class="toc">
+      <a href="#bigidea">The big idea</a>
+      <a href="#lanes">Read lane vs. write lane</a>
+      <a href="#tools">The three tools</a>
+      <a href="#loop">The edit loop</a>
+      <a href="#withagent">Working with an agent</a>
+      <a href="#best">Best practices</a>
+      <a href="#gotchas">Gotchas &amp; limits</a>
+    </nav>
+  </div>
+</header>
+
+<!-- BIG IDEA -->
+<section id="bigidea">
+  <div class="wrap">
+    <div class="eyebrow">Start here</div>
+    <h2 class="section-title">Git is downstream of Omni, not the other way around</h2>
+    <p class="lead">It's tempting to treat the model repo like any other codebase: clone it, edit a YAML file, commit, push. That flow doesn't round-trip with Omni. Omni's internal branch/model state is the single source of truth — git only receives a copy of it, and only at one specific moment.</p>
+    <div class="grid g3">
+      <div class="card top-accent">
+        <div class="ic">🗄️</div>
+        <h3>Omni owns the model</h3>
+        <p>Every view, topic, relationship, and AI-context block lives inside Omni's own storage first. That's what gets validated, queried, and rendered — git never is.</p>
+      </div>
+      <div class="card top-accent">
+        <div class="ic">🌿</div>
+        <h3>Branches are mandatory</h3>
+        <p>All model changes happen inside an Omni branch — an isolated sandbox copy of the model. There's no "edit main directly," in Omni or in git.</p>
+      </div>
+      <div class="card top-accent">
+        <div class="ic">➡️</div>
+        <h3>Git updates on merge only</h3>
+        <p>Writing to a branch does <em>not</em> trigger a git sync. Only merging a branch into the shared model pushes a commit to the connected repo.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>The one-liner for the video:</strong> "If you edit the YAML files in your git checkout and push, Omni doesn't see it — the next time Omni syncs, it overwrites your commit. Edits have to go in through an Omni branch; git only ever reflects what already merged."
+    </div>
+  </div>
+</section>
+
+<!-- LANES -->
+<section id="lanes">
+  <div class="wrap">
+    <div class="eyebrow">The mental model</div>
+    <h2 class="section-title">Two lanes: a cheap read lane, and the one real write lane</h2>
+    <p class="lead">The git clone still earns its place — just not for editing. Split what you do with the repo into two lanes and the whole workflow stops being confusing.</p>
+
+    <div class="lanes">
+      <div class="lcol readlane">
+        <span class="tag">Read lane</span>
+        <h4>🔍 The git clone</h4>
+        <p style="font-size:0.92rem;">Free-form exploration of the whole model, cheaply, without touching Omni's system.</p>
+        <ul>
+          <li><b>Token/latency savings.</b> Grepping local files for "every field with <code>ai_context</code>" or "who references this view" is one filesystem pass — the API equivalent is one call per view.</li>
+          <li><b>History &amp; diffs.</b> <code>git log</code> / <code>git blame</code> / a GitHub PR diff show how a field evolved over time.</li>
+          <li><b>CI &amp; governance.</b> Lint rules, naming conventions, required-field checks run against the repo on every PR.</li>
+          <li><b>Feeding an agent broad context</b> before it scopes a real, narrow edit.</li>
+        </ul>
+      </div>
+      <div class="lcol writelane">
+        <span class="tag">Write lane</span>
+        <h4>✍️ An Omni branch</h4>
+        <p style="font-size:0.92rem;">The only path a model change can take, whether it's driven by a human in the browser, a human in a terminal, or an agent.</p>
+        <ul>
+          <li><b>Open a branch</b> — in the Omni UI, or via a local tool.</li>
+          <li><b>Edit inside that branch.</b> Every change is validated by Omni as it happens.</li>
+          <li><b>Test against that branch</b> in Omni before anyone else sees it.</li>
+          <li><b>Merge</b> to promote the branch into the shared model — <em>this</em> is the step that syncs a commit to git.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout pink">
+      <strong>Rule of thumb:</strong> read from the clone as much as you want; write only through a branch. Never let "I already have the file open locally" turn into "I'll just edit it and push."
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <div class="eyebrow">What to actually run</div>
+    <h2 class="section-title">Three tools, three jobs</h2>
+    <p class="lead">"Local development" doesn't mean one tool — it means picking the right one of three, depending on whether you're scripting, editing interactively, or reviewing history.</p>
+    <table>
+      <tr><th>Tool</th><th>Job</th><th>Use it when</th></tr>
+      <tr>
+        <td><b>Model Local Editor</b><br><code>@omni-co/model-local-editor</code> / <code>omni-sync</code></td>
+        <td>Two-way live sync between a local folder and one Omni branch. Every saved file pushes to the branch, gets validated, and Omni's formatted YAML comes back.</td>
+        <td>You (or an agent) are actively editing YAML in a normal editor and want real-time validation.</td>
+      </tr>
+      <tr>
+        <td><b>Omni CLI</b><br><code>omni models ...</code></td>
+        <td>Scriptable, terminal-based model management — list/create branches, read/write YAML, refresh schemas, merge — all against Omni's API.</td>
+        <td>You're automating something (bulk changes, an agent's tool calls) rather than hand-editing files.</td>
+      </tr>
+      <tr>
+        <td><b>Git integration</b></td>
+        <td>Mirrors the shared model to a git repo on every merge, and enforces PR review if your git settings require it.</td>
+        <td>You want version history, PR review, and CI checks on top of what Omni already tracks internally.</td>
+      </tr>
+    </table>
+    <div class="callout navy">
+      <strong>In practice:</strong> use the Omni CLI for scripting and automation, the model local editor for interactive local editing, and git for collaborative review — they're complementary, not competing options.
+    </div>
+  </div>
+</section>
+
+<!-- LOOP -->
+<section id="loop">
+  <div class="wrap">
+    <div class="eyebrow">Step by step</div>
+    <h2 class="section-title">The edit loop</h2>
+    <p class="lead">This is the same loop whether the change is tiny (one label) or large (a new topic) — only the branch name changes.</p>
+
+    <div class="flowrow">
+      <div class="step"><div class="who">1</div><h4>Open a branch</h4><p><code>omni-sync init</code> a new branch, or resume one that's already open.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="who">2</div><h4>Sync it locally</h4><p><code>omni-sync start</code> pulls that branch's YAML to a local folder and watches it.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="who">3</div><h4>Edit &amp; save</h4><p>Every save auto-pushes to the branch and gets validated — errors surface in your terminal immediately.</p></div>
+    </div>
+    <div class="flowrow" style="margin-top:14px;">
+      <div class="step"><div class="who">4</div><h4>Test in Omni</h4><p>Build a query or dashboard against the branch before anyone else is affected.</p></div>
+      <div class="arrow">→</div>
+      <div class="step merge"><div class="who">5</div><h4>Merge the branch</h4><p><code>omni-sync merge-branch</code> promotes it into the shared model.</p></div>
+      <div class="arrow">→</div>
+      <div class="step merge"><div class="who">6</div><h4>Git receives the commit</h4><p>If PRs are required, the merge opens one; merging that PR is what finalizes the sync.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKING WITH AN AGENT -->
+<section id="withagent">
+  <div class="wrap">
+    <div class="eyebrow">When Claude is doing the editing</div>
+    <h2 class="section-title">Same loop, one extra rule</h2>
+    <p class="lead">An agent doesn't get a shortcut around the write lane — if anything, it's more important to keep it honest, since an agent will happily edit whatever file is in front of it.</p>
+    <div class="grid g2">
+      <div class="card top-accent read">
+        <div class="ic">✅</div>
+        <h3>Right way</h3>
+        <p>The agent drives the same branch-based tools a human would — the Omni CLI or <code>omni-sync</code> — so every change is validated and lands in a real Omni branch. Skills scope this: a modeling skill knows to open a branch first, not to hand-edit files in a plain clone.</p>
+      </div>
+      <div class="card top-accent write">
+        <div class="ic">🚫</div>
+        <h3>Wrong way</h3>
+        <p>The agent opens the YAML file sitting in a plain git checkout, edits it with a normal file-edit tool, and commits/pushes. It looks identical to a real change, but Omni never validated it and will overwrite it on its next sync.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>How to tell which one happened, after the fact:</strong> check whether the change exists as an Omni branch (open or merged). If it only shows up as a commit with no corresponding branch/PR in your model's history, it went in through the wrong lane.
+    </div>
+  </div>
+</section>
+
+<!-- BEST PRACTICES -->
+<section id="best">
+  <div class="wrap">
+    <div class="eyebrow">Do this</div>
+    <h2 class="section-title">Best practices</h2>
+    <div class="card">
+      <div class="bp"><div class="k">🌿</div><div class="t"><b>One branch per change, named for the change.</b> Mirrors what you want the eventual PR title to say — makes the merged history self-explanatory.</div></div>
+      <div class="bp"><div class="k">⏱️</div><div class="t"><b>Keep branches short-lived.</b> Update a stale branch before merging so you don't silently overwrite someone else's concurrent change.</div></div>
+      <div class="bp"><div class="k">🧪</div><div class="t"><b>Test against the branch before merging</b>, not after. Once merged, the change is live for everyone using the shared model.</div></div>
+      <div class="bp"><div class="k">📦</div><div class="t"><b>Batch bulk changes into one branch, one merge.</b> Writing to a branch doesn't trigger a git sync — only the merge does — so a branch is the natural unit for batching many API updates into a single commit.</div></div>
+      <div class="bp"><div class="k">🔍</div><div class="t"><b>Use the git clone for reading, not writing.</b> Grep it, diff it, feed it to an agent for broad context — then make the actual change through a branch.</div></div>
+      <div class="bp"><div class="k">🕸️</div><div class="t"><b>In a monorepo, keep Omni and dbt changes on separate branches</b> to avoid cross-tool merge conflicts.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GOTCHAS -->
+<section id="gotchas">
+  <div class="wrap">
+    <div class="eyebrow">Read before you wire it up</div>
+    <h2 class="section-title">Gotchas &amp; limitations</h2>
+    <div class="gotchas">
+      <div class="got"><div class="warnic">⚠️</div><div><b>Direct git edits get overwritten.</b> Omni's next sync from a branch merge will clobber any commit that didn't originate from an Omni branch — there's no warning, it just happens.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>Writing to a branch ≠ syncing to git.</b> Every save inside a branch is live in Omni immediately, but git stays untouched until that branch is actually merged.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>PR-required git settings apply to the local editor too.</b> If your git integration requires pull requests, <code>merge-branch</code> respects that — merging isn't instant just because you're on the CLI.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>The model local editor CLI is in beta.</b> Expect rough edges; conflict handling in particular isn't fully documented yet.</div></div>
+      <div class="got"><div class="warnic">⚠️</div><div><b>A shared repo can back multiple models.</b> Don't assume every folder under the repo root belongs to the model you're currently branched on — check before you generalize a change across the whole clone.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="src"><b>Sources:</b> Omni docs — <a href="https://docs.omni.co/guides/modeling/local-development" target="_blank" rel="noopener">Local development guide</a>, <a href="https://docs.omni.co/integrations/git/index" target="_blank" rel="noopener">Git integration</a>, <a href="https://docs.omni.co/integrations/git/best-practices" target="_blank" rel="noopener">Git best practices</a>, <a href="https://docs.omni.co/content/develop/branch-mode" target="_blank" rel="noopener">Branch mode</a>, <a href="https://docs.omni.co/developers/cli/index" target="_blank" rel="noopener">Omni CLI</a>.</p>
+    <p class="src">Internal training &amp; leave-behind asset · <span class="logo" style="font-size:1rem;color:var(--blue);">omni</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
